@@ -1,0 +1,97 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Bloodmoor · Fighter study</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;background:#111313;color:#efede6;font:15px/1.5 system-ui,sans-serif;max-width:1330px;padding:0 4vw 32px}
+header,nav,section,footer,.set{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:23px 0;border-bottom:1px solid #48463e;color:#ccae75;letter-spacing:.16em;font:600 14px Georgia;letter-spacing:.2em}
+header span,small{font:11px system-ui;letter-spacing:.14em;text-transform:uppercase;color:#b5afa3}
+h1{font:normal clamp(30px,3.2vw,46px)/1.05 Georgia;margin:0}
+nav{margin:22px 0;flex-wrap:wrap}.set{gap:4px;flex-wrap:wrap}
+button,a{font:inherit;color:#cdc9c0;background:none;border:1px solid transparent;text-decoration:none;cursor:pointer;padding:8px 14px;border-radius:4px}
+button[aria-pressed=true]{color:#ffedcc;background:#332d24;border-color:#756348}button:hover,a:hover{color:white;background:#282927}
+section{display:grid;grid-template-columns:1fr 1fr;gap:2px;position:relative;max-width:min(100%,145vh);margin:auto}
+figure{margin:0;position:relative;background:radial-gradient(ellipse at 46% 45%,#555959,#303638 70%,#232729)}
+img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
+figcaption{position:absolute;top:14px;left:14px;background:#101312d9;padding:6px 10px;font-size:13px;border-radius:3px;color:#eee8db}
+figure+figure figcaption{right:14px;left:auto;color:#ffdfa5}
+input,.seam{display:none}
+.split{display:block;width:min(100%,72vh);--at:50%}
+.split figure+figure,.split input{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.split figure+figure{clip-path:inset(0 0 0 var(--at))}
+.split input{display:block;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.split .seam{display:grid;place-items:center;position:absolute;top:0;bottom:0;left:var(--at);width:2px;background:#ffdfa5;pointer-events:none}
+.seam b{position:absolute;font:19px system-ui;color:#231f18;background:#ffdfa5;border-radius:50%;padding:5px 8px}
+.split:focus-within .seam{box-shadow:0 0 6px white}
+footer{margin:14px 0}p{max-width:82ch;color:#b8b6ae;margin:10px 0}a{padding:3px;text-decoration:underline;text-underline-offset:4px;font-size:13px}
+@media(max-width:880px){nav{display:block}.set{justify-content:start;margin-top:14px}button{padding:7px 9px;font-size:13px}header span{font-size:9px}figcaption{font-size:11px;top:6px;left:5px;padding:3px 6px}figure+figure figcaption{right:5px}footer{flex-wrap:wrap}body{font-size:14px}}
+
+#movie{max-width:min(100%,145vh);margin:auto}video{display:block;width:100%;background:#272623}
+[hidden]{display:none!important}.live{border:1px solid #d5b87d;background:#e2c48e;color:#191712;font:600 14px system-ui;letter-spacing:0;text-decoration:none;padding:9px 15px}
+header{padding:14px 0}nav{margin:17px 0}footer{min-height:32px}
+h1{font-size:clamp(28px,3vw,40px)}
+#choices{gap:2px;justify-content:start}#choices button{padding:7px 11px}#tools{margin-left:auto}
+.insight{border-top:1px solid #393932;display:flex;align-items:baseline;gap:15px;justify-content:space-between}
+.insight a{white-space:nowrap}a:focus-visible,button:focus-visible{outline:2px solid #e8ca85}
+@media(max-width:800px){.insight{display:block}header{font-size:12px}#choices button{font-size:13px;padding:7px}#tools{justify-content:start}.live{font-size:12px}nav{margin:12px 0}.set{margin-top:7px}footer{margin:7px 0}}
+.more{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}.more a{color:#e4c793}@media(max-width:800px){.more{justify-content:start}}#choices button{padding:7px 9px}@media(max-width:680px){footer{flex-wrap:wrap}#speed button{padding:7px}} </style>
+<header>BLOODMOOR <a href="atlas/#footing">428 · Footing replay ↗</a><a class=live href="play.html?duel&study=player&take=C&forge&demo=fight">Open live 1v1 ↗</a></header>
+<nav><h1>Fighter study</h1><div class=set id=choices aria-label="View">
+<button data-key=still0>Full body</button><button data-key=still2>Sword side</button><button data-key=still1>Back</button><button data-key=portrait0>Face</button><button data-key=hand0>Grip</button><a class=live href="atlas/#sword">Muscles</a><a href="atlas/">Anatomy</a><button data-key=run>Run</button><button data-key=fight>Fight</button></div>
+<div class=set id=tools><button id=pair>Side by side</button><button id=slide>Slider</button></div></nav>
+<section id=stage>
+<figure><img alt="Previous rig"><figcaption>425</figcaption></figure>
+<figure><img alt="99-bone Blender rig"><figcaption>426</figcaption></figure>
+<div class=seam><b>↔</b></div><input type=range aria-label="Position of comparison divider" value=50 min=0 max=100>
+</section>
+<div id=movie hidden><video muted playsinline loop controls></video></div>
+<footer><small id=hint></small><div id=links><a target=_blank>425 image</a> &nbsp; <a target=_blank>426 image</a></div>
+<div id=speed hidden><button id=prev aria-label="Previous captured frame">‹ Frame</button><button id=next aria-label="Next captured frame">Frame ›</button><button data-rate="0.5">½×</button><button data-rate="1">1×</button><button data-rate="1.5">1½×</button></div></footer>
+<div class=insight><p id=notes></p><div class=more><a href="play.html?duel&study=player&take=C&forge&bones&demo=run">Live skeleton ↗</a><a href="Bloodmoor-426.blend" download>Blender file ↓</a><a href="424/">423 vs 424 ↗</a></div></div>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],video=$('video')
+let split=innerWidth<700
+const notes={
+still0:'Compare the knee plates, worn edges, leather cuffs and guard. Both views use the same arena, lighting and camera.',
+still1:'Look at the back of the shoulders and how the weight sits over the boots. Switch to Run to see the hem move.',
+still2:'The elbow now follows the chest while the hand stays on the sword. The knee plates follow the bend between thigh and shin.',
+portrait0:'Compare the brow, nose bridge, cheeks and jawline. Both use the same underlying likeness.',
+hand0:'New cuff bands and wear on the glove. The game still controls grip position and the trajectory of the blade.',
+bones0:'Two layers of the 426 model. The ivory volumes mark skeletal landmarks. The red shapes show major muscle groups. These simplified guides follow the visual rig and do not determine damage.',
+run:'Watch the rear heel after push-off, the bend of the knee and the chest over the planted leg. Both views use the same movement inputs.',
+fight:'Follow the fighter with the brass buckles and broad-brimmed helmet. Both views use the same sword contacts against the AI. The camera background is cached for recording. Open the live duel to switch rigs or take control.'}
+function mode(on){split=on;$('#stage').classList.toggle('split',on);$('#pair').setAttribute('aria-pressed',!on);$('#slide').setAttribute('aria-pressed',on);$('#hint').textContent=on?'Drag to compare · Left image first':'Matched pose and camera'}
+function speed(rate){video.playbackRate=rate;all('[data-rate]').forEach(x=>x.setAttribute('aria-pressed',Number(x.dataset.rate)===rate))}
+function view(v){
+ const motion=v==='fight'||v==='run'
+ all('[data-key]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.key===v))
+ for(const id of ['stage','tools','links'])$('#'+id).hidden=motion
+ $('#movie').hidden=$('#speed').hidden=!motion
+ $('#notes').textContent=notes[v];video.pause()
+ if(motion){
+  video.src=v+'.mp4';speed(1);video.play().catch(()=>{})
+  $('#hint').textContent='425 left · 426 right · 15 fps capture'
+ }else{
+  const labels=v==='bones0'?['Skeleton','Muscles']:['425','426']
+  all('figcaption').forEach((el,i)=>el.textContent=labels[i])
+  all('#links a').forEach((el,i)=>el.textContent=labels[i]+' image')
+  mode(split)
+  all('img').forEach((img,i)=>{const path='AB'[i]+v+'.jpg';img.alt=labels[i]+' · '+notes[v];img.src=path;all('#links a')[i].href=path})
+ }
+}
+all('[data-key]').forEach(b=>b.onclick=()=>{view(b.dataset.key);if(typeof history!=='undefined')history.replaceState(null,'','#'+b.dataset.key)})
+all('[data-rate]').forEach(b=>b.onclick=()=>speed(Number(b.dataset.rate)))
+$('#pair').onclick=()=>mode(false);$('#slide').onclick=()=>mode(true)
+$('input').oninput=e=>$('#stage').style.setProperty('--at',e.target.value+'%')
+function stepFrame(direction){
+ video.pause()
+ if(!Number.isFinite(video.duration))return
+ const count=Math.round(video.duration*15)
+ const next=(Math.floor(video.currentTime*15+.001)+direction+count)%count
+ video.currentTime=(next+.1)/15
+}
+$('#prev').onclick=()=>stepFrame(-1)
+$('#next').onclick=()=>stepFrame(1)
+const requested=location.hash.slice(1);if(requested==="bones0")location.replace("atlas/")
+view(Object.hasOwn(notes,requested)?requested:'still0')
+</script></html>

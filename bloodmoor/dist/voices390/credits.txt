@@ -1,0 +1,6 @@
+Bloodmoor English dialogue
+Original dialogue rendered locally with Piper en_GB-vctk-medium, speaker profiles p226 and p232. Voice clips were trimmed, filtered, compressed and levelled.
+Model https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/vctk/medium
+Voice data: Yamagishi, Junichi, Veaux, Christophe, MacDonald, Kirsten (2019). CSTR VCTK Corpus: English Multi-speaker Corpus for CSTR Voice Cloning Toolkit (version 0.92), University of Edinburgh. https://doi.org/10.7488/ds/2645
+Base model trained on Hi-Fi Multi-Speaker English TTS Dataset, NVIDIA Corporation (reader 92, Cori Samuel).
+Dataset licence CC BY 4.0 https://creativecommons.org/licenses/by/4.0/

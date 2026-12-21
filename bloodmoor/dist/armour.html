@@ -1,0 +1,47 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Bloodmoor · Armour study</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;background:#111313;color:#efede6;font:15px/1.5 system-ui,sans-serif;max-width:1330px;padding:0 4vw 32px}
+header,nav,section,footer,.set{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:23px 0;border-bottom:1px solid #48463e;color:#ccae75;letter-spacing:.16em;font:600 14px Georgia;letter-spacing:.2em}
+header span,small{font:11px system-ui;letter-spacing:.14em;text-transform:uppercase;color:#b5afa3}
+h1{font:normal clamp(30px,3.2vw,46px)/1.05 Georgia;margin:0}
+nav{margin:22px 0;flex-wrap:wrap}.set{gap:4px;flex-wrap:wrap}
+button,a{font:inherit;color:#cdc9c0;background:none;border:1px solid transparent;text-decoration:none;cursor:pointer;padding:8px 14px;border-radius:4px}
+button[aria-pressed=true]{color:#ffedcc;background:#332d24;border-color:#756348}button:hover,a:hover{color:white;background:#282927}
+section{display:grid;grid-template-columns:1fr 1fr;gap:2px;position:relative;max-width:min(100%,145vh);margin:auto}
+figure{margin:0;position:relative;background:radial-gradient(ellipse at 46% 45%,#555959,#303638 70%,#232729)}
+img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
+figcaption{position:absolute;top:14px;left:14px;background:#101312d9;padding:6px 10px;font-size:13px;border-radius:3px;color:#eee8db}
+figure+figure figcaption{right:14px;left:auto;color:#ffdfa5}
+input,.seam{display:none}
+.split{display:block;width:min(100%,72vh);--at:50%}
+.split figure+figure,.split input{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.split figure+figure{clip-path:inset(0 0 0 var(--at))}
+.split input{display:block;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.split .seam{display:grid;place-items:center;position:absolute;top:0;bottom:0;left:var(--at);width:2px;background:#ffdfa5;pointer-events:none}
+.seam b{position:absolute;font:19px system-ui;color:#231f18;background:#ffdfa5;border-radius:50%;padding:5px 8px}
+.split:focus-within .seam{box-shadow:0 0 6px white}
+footer{margin:14px 0}p{max-width:82ch;color:#b8b6ae;margin:10px 0}a{padding:3px;text-decoration:underline;text-underline-offset:4px;font-size:13px}
+@media(max-width:880px){nav{display:block}.set{justify-content:start;margin-top:14px}button{padding:7px 9px;font-size:13px}header span{font-size:9px}figcaption{font-size:11px;top:6px;left:5px;padding:3px 6px}figure+figure figcaption{right:5px}footer{flex-wrap:wrap}body{font-size:14px}}
+</style>
+<header>BLOODMOOR <span>Field Trials &nbsp; / &nbsp; 423</span></header>
+<nav><h1>Armour study</h1><div class=set aria-label="Camera angle"><button data-view=Guard>Guard</button><button data-view=Portrait>Helmet</button><button data-view=Reverse>Back</button></div><div class=set><button id=pair>Side by side</button><button id=slide>Slider</button></div></nav>
+<section id=stage>
+<figure><img alt="Original kettle helmet and brigandine"><figcaption>Original</figcaption></figure>
+<figure><img alt="Blender concept with a crested helmet and overlapping steel plates"><figcaption>Blender study</figcaption></figure>
+<div class=seam><b>↔</b></div><input type=range aria-label="Position of comparison divider" value=50 min=0 max=100>
+</section>
+<footer><small id=hint></small><div><a target=_blank>Original image</a> &nbsp; <a target=_blank>Blender image</a></div></footer>
+<p>Both views use the same Field Trials fighter, sword, pose, camera and Blender lighting. The study adds a raised comb, rolled brim, layered neck guard and fluted shoulder plates over a darker doublet.</p>
+<p>These are still renders. The original uses reconstructed game materials, including mail and rivets. The new armour hasn’t been rigged or tested in combat.</p>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+function view(v){all('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));all('img').forEach((img,i)=>{const path='AB'[i]+v+'.webp';img.src=path;all('a')[i].href=path})}
+function mode(on){$('#stage').classList.toggle('split',on);$('#pair').setAttribute('aria-pressed',!on);$('#slide').setAttribute('aria-pressed',on);$('#hint').textContent=on?'Drag to compare · Original on the left':'Matched camera and lighting'}
+all('[data-view]').forEach(b=>b.onclick=()=>view(b.dataset.view))
+$('#pair').onclick=()=>mode(false);$('#slide').onclick=()=>mode(true)
+$('input').oninput=e=>$('#stage').style.setProperty('--at',e.target.value+'%')
+view('Guard');mode(innerWidth<700)
+</script></html>

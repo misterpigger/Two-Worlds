@@ -1,0 +1,84 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Bloodmoor · Fighter study</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;background:#111313;color:#efede6;font:15px/1.5 system-ui,sans-serif;max-width:1330px;padding:0 4vw 32px}
+header,nav,section,footer,.set{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:23px 0;border-bottom:1px solid #48463e;color:#ccae75;letter-spacing:.16em;font:600 14px Georgia;letter-spacing:.2em}
+header span,small{font:11px system-ui;letter-spacing:.14em;text-transform:uppercase;color:#b5afa3}
+h1{font:normal clamp(30px,3.2vw,46px)/1.05 Georgia;margin:0}
+nav{margin:22px 0;flex-wrap:wrap}.set{gap:4px;flex-wrap:wrap}
+button,a{font:inherit;color:#cdc9c0;background:none;border:1px solid transparent;text-decoration:none;cursor:pointer;padding:8px 14px;border-radius:4px}
+button[aria-pressed=true]{color:#ffedcc;background:#332d24;border-color:#756348}button:hover,a:hover{color:white;background:#282927}
+section{display:grid;grid-template-columns:1fr 1fr;gap:2px;position:relative;max-width:min(100%,145vh);margin:auto}
+figure{margin:0;position:relative;background:radial-gradient(ellipse at 46% 45%,#555959,#303638 70%,#232729)}
+img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
+figcaption{position:absolute;top:14px;left:14px;background:#101312d9;padding:6px 10px;font-size:13px;border-radius:3px;color:#eee8db}
+figure+figure figcaption{right:14px;left:auto;color:#ffdfa5}
+input,.seam{display:none}
+.split{display:block;width:min(100%,72vh);--at:50%}
+.split figure+figure,.split input{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.split figure+figure{clip-path:inset(0 0 0 var(--at))}
+.split input{display:block;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.split .seam{display:grid;place-items:center;position:absolute;top:0;bottom:0;left:var(--at);width:2px;background:#ffdfa5;pointer-events:none}
+.seam b{position:absolute;font:19px system-ui;color:#231f18;background:#ffdfa5;border-radius:50%;padding:5px 8px}
+.split:focus-within .seam{box-shadow:0 0 6px white}
+footer{margin:14px 0}p{max-width:82ch;color:#b8b6ae;margin:10px 0}a{padding:3px;text-decoration:underline;text-underline-offset:4px;font-size:13px}
+@media(max-width:880px){nav{display:block}.set{justify-content:start;margin-top:14px}button{padding:7px 9px;font-size:13px}header span{font-size:9px}figcaption{font-size:11px;top:6px;left:5px;padding:3px 6px}figure+figure figcaption{right:5px}footer{flex-wrap:wrap}body{font-size:14px}}
+
+#movie{max-width:min(100%,145vh);margin:auto}video{display:block;width:100%;background:#272623}
+[hidden]{display:none!important}.live{border:1px solid #d5b87d;background:#e2c48e;color:#191712;font:600 14px system-ui;letter-spacing:0;text-decoration:none;padding:9px 15px}
+header{padding:14px 0}nav{margin:17px 0}footer{min-height:32px}
+h1{font-size:clamp(28px,3vw,40px)}
+#choices{gap:2px;justify-content:start}#choices button{padding:7px 11px}#tools{margin-left:auto}
+.insight{border-top:1px solid #393932;display:flex;align-items:baseline;gap:15px;justify-content:space-between}
+.insight a{white-space:nowrap}a:focus-visible,button:focus-visible{outline:2px solid #e8ca85}
+@media(max-width:800px){.insight{display:block}header{font-size:12px}#choices button{font-size:13px;padding:7px}#tools{justify-content:start}.live{font-size:12px}nav{margin:12px 0}.set{margin-top:7px}footer{margin:7px 0}}
+</style>
+<header>BLOODMOOR <a class=live href="../index.html">Current study ↗</a></header>
+<nav><h1>Fighter study</h1><div class=set id=choices aria-label="View">
+<button data-key=still0>Full body</button><button data-key=still2>Sword side</button><button data-key=still1>Back</button><button data-key=portrait0>Face</button><button data-key=hand0>Grip</button><button data-key=run>Run</button><button data-key=fight>Fight</button></div>
+<div class=set id=tools><button id=pair>Side by side</button><button id=slide>Slider</button></div></nav>
+<section id=stage>
+<figure><img alt="Field Trials 423 fighter"><figcaption>Original</figcaption></figure>
+<figure><img alt="Reworked fighter on the same skeleton"><figcaption>Redesign</figcaption></figure>
+<div class=seam><b>↔</b></div><input type=range aria-label="Position of comparison divider" value=50 min=0 max=100>
+</section>
+<div id=movie hidden><video muted playsinline loop controls></video></div>
+<footer><small id=hint></small><div id=links><a target=_blank>Original image</a> &nbsp; <a target=_blank>Redesign image</a></div>
+<div id=speed hidden><button data-rate="0.5">½×</button><button data-rate="1">1×</button><button data-rate="1.5">1½×</button></div></footer>
+<div class=insight><p id=notes></p><a href="../armour.html">Earlier Blender renders ↗</a></div>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],video=$('video')
+let split=innerWidth<700
+const notes={
+still0:'The same fighter in the same frame, rendered by Bloodmoor. Compare the silhouette from the crested helmet to the fitted boots. The new armour is cosmetic and uses the existing combat physics.',
+still1:'Watch how the shoulder plates meet the collar. The doublet follows the hips and the lower legs carry fitted leather boots.',
+still2:'The overlapping thigh plates follow the legs. The bracers follow the forearms so the wrists can rotate independently.',
+portrait0:'The brim lifts above the eyes. The brow, cheekbones, jaw and chin have been reshaped on the original head mesh.',
+hand0:'The new glove follows the original finger joints. The wrist narrows under the cuff and the raised knuckles curl around the same sword grip.',
+run:'One simulated run shown twice. The fighter walks, accelerates and slows down. Compare the shoulder plates and boot cuffs as the arms and knees bend.',
+fight:'A scripted player faces the game AI. Both views show the same contacts. Open the live 1v1 to switch models during a fight or take control.'}
+function mode(on){split=on;$('#stage').classList.toggle('split',on);$('#pair').setAttribute('aria-pressed',!on);$('#slide').setAttribute('aria-pressed',on);$('#hint').textContent=on?'Drag to compare · Original on the left':'Matched pose and camera'}
+function speed(rate){video.playbackRate=rate;all('[data-rate]').forEach(x=>x.setAttribute('aria-pressed',Number(x.dataset.rate)===rate))}
+function view(v){
+ const motion=v==='fight'||v==='run'
+ all('[data-key]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.key===v))
+ for(const id of ['stage','tools','links'])$('#'+id).hidden=motion
+ $('#movie').hidden=$('#speed').hidden=!motion
+ $('#notes').textContent=notes[v];video.pause()
+ if(motion){
+  video.src=v+'.mp4';speed(1);video.play().catch(()=>{})
+  $('#hint').textContent='Original left · Redesign right · 12 fps capture'
+ }else{
+  mode(split)
+  all('img').forEach((img,i)=>{const path='AB'[i]+v+'.jpg';img.src=path;all('#links a')[i].href=path})
+ }
+}
+all('[data-key]').forEach(b=>b.onclick=()=>view(b.dataset.key))
+all('[data-rate]').forEach(b=>b.onclick=()=>speed(Number(b.dataset.rate)))
+$('#pair').onclick=()=>mode(false);$('#slide').onclick=()=>mode(true)
+$('input').oninput=e=>$('#stage').style.setProperty('--at',e.target.value+'%')
+const requested=location.hash.slice(1)
+view(Object.hasOwn(notes,requested)?requested:'still0')
+</script></html>
