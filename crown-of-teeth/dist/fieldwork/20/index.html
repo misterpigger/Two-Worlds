@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crown of Teeth · Shore trials</title>
+<style>
+@font-face{font-family:mark;src:url(../../almendra-Almendra-Regular.ttf)}
+@font-face{font-family:label;src:url(../../barlowcondensed-BarlowCondensed-SemiBold.ttf)}
+*{box-sizing:border-box}
+body{background:#121511;color:#f8edd5;margin:0 auto;width:min(1180px,93%);font:17px/1.5 system-ui}
+main{padding:4vw 0 6vw}
+header,nav,section{display:flex;align-items:center;gap:1em;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #49473b;padding-bottom:1.75em}
+h1,h2,p{margin:0}h1,h2{font:400 clamp(38px,5vw,71px)/1.07 mark}h2{font-size:clamp(30px,3vw,49px)}
+aside,button,a,small{font:18px/1.3 label;text-transform:uppercase;letter-spacing:.07em;color:#d2ab6a}
+a{text-decoration:none;border-bottom:1px solid}button{background:none;border:none;padding:.55em 0;cursor:pointer}
+a:hover,button:hover,button[aria-pressed=true]{color:white}
+button[aria-pressed=true]{box-shadow:0 2px #e8b261}
+nav{margin:1em 0;gap:1.45em}
+section{align-items:flex-start;gap:4%}
+figure{margin:0;flex:2.55;min-width:0}
+video,img{width:100%;display:block;background:#080b09}
+section div{flex:1}
+p{font-size:16px;color:#c3bcae;margin:1.1em 0}small{display:block;color:#a49c89;font-size:15px;margin-top:1em}
+#light{gap:1em} [hidden]{display:none}
+@media(max-width:740px){section{display:block}section div{margin-top:24px}nav{gap:.9em}header{padding-top:16px}button{font-size:16px}}
+</style>
+<main>
+<header><div><aside>Crown of Teeth &nbsp; / &nbsp; Field notes &nbsp; 20</aside><h1>First Shore</h1></div><a href="../../index.html?test=shore&amp;ecology=15">Play survival ↗</a></header>
+<nav id="subjects" aria-label="Trials"></nav>
+<section>
+<figure><video playsinline loop muted controls></video><img hidden alt=""><nav id="light" aria-label="Lighting"></nav><small id="source"></small></figure>
+<div><h2></h2><p></p><a id="open"></a></div>
+</section>
+</main>
+<script>
+const shots=[
+ ['Light','The same stretch of beach','Compare the same camera at different hours. The full moon is on a later night. Start the night trial with a torch and supplies for a fire. Press 7 to light or stow the torch, or choose Camp in the field pack.','shore&ecology=15&run=dusk','Play at night','4.jpg'],
+ ['Run','Into a sprint','Watch the elbow on the forward swing and the trailing heel as the runner builds speed, turns and slows. Hold Shift while moving to run.','shore&ecology=15','Play survival','walk.mp4'],
+ ['Punch','At the flank','Both fists against a stationary Parasaurolophus in a contact test. Tap either mouse button to punch or hold and sweep. R takes a loose stick or stone.','shore&ecology=15','Play survival','punch.mp4'],
+ ['Palm','Into a trunk','Watch the trunk as the Rex presses forward, turns its head and releases pressure. The side view is for inspection. Press O to switch angles.','rex&run=timber','Test the palm','palm.mp4'],
+ ['Fly','Over the inlet','Press G to mount. Steer with the mouse or A and D. W builds speed, S brakes, Space climbs and C dives. G starts the approach to land.','flight&pass=c&v=11','Try flight','fly.mp4'],
+ ['Cargo','Two packs','Press I on a mount or near a trained animal. Choose one item or a stack before transferring. Ground companions can wait or come when called. Guard watches for predators. Passive avoids starting a fight.','ride&ride=b','Try mounted controls','packs.jpg'],
+ ['Tack','On the saddle','The pad, girths, skirt and slings are fitted to the mount. To try the harness, walk up to the saddled Pteranodon and press G.','flight&pass=c&v=11','Try the harness','mounted.jpg']
+]
+const $=s=>document.querySelector(s),v=$('video'),img=$('img')
+function buttons(nav,values,action){
+ const nodes=values.map((text,i)=>{
+  const b=document.createElement('button');b.textContent=text;nav.append(b)
+  b.onclick=()=>{nodes.forEach(n=>n.setAttribute('aria-pressed',String(n===b)));action(i)}
+  return b
+ })
+ return nodes
+}
+const light=buttons($('#light'),['Day','Sunset','Dark','Torch','Full moon'],i=>{
+ img.src=[0,1,3,4,5][i]+'.jpg';img.alt=light[i].textContent+' on First Shore'
+ $('#open').href='../../index.html?test=shore&ecology=15&run='+(i===4?'moon':'dusk')
+ $('#open').textContent=(i===4?'Play under the full moon':'Play at night')+' ↗'
+})
+const tabs=buttons($('#subjects'),shots.map(t=>t[0]),i=>{
+ const [key,title,copy,path,action,file]=shots[i]
+ location.hash=key.toLowerCase();$('h2').textContent=title;$('p').textContent=copy
+ $('#open').href='../../index.html?test='+path;$('#open').textContent=action+' ↗'
+ $('#light').hidden=i!==0
+ const movie=file.endsWith('mp4')
+ v.pause();v.hidden=!movie;img.hidden=movie
+ if(movie){v.src=file;v.playbackRate=1;v.play().catch(()=>{})}
+ else if(i===0)light[3].click()
+ else{img.src=file;img.alt=title}
+ $('#source').textContent=movie?'Chrome · Fixed simulation steps · Silent replay · '+(key==='Punch'?'30':'15')+' captured frames per simulated second':'Chrome · In-game capture'
+})
+tabs[Math.max(0,shots.findIndex(t=>t[0].toLowerCase()===location.hash.slice(1)))].click()
+</script></html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crown of Teeth · Carved titles</title>
+<link rel="stylesheet" href="../../carved.css">
+<style>
+@font-face{font-family:display;src:url(../../type/almendra.ttf);font-weight:bold}
+*{box-sizing:border-box}body{margin:auto;max-width:1510px;background:#141411;color:#f3e7d0;padding:2vw 4vw 4vw;font:17px/1.5 Georgia,serif;color-scheme:dark}
+header,footer,.options,figcaption{display:flex;align-items:center;justify-content:space-between;gap:.8em;flex-wrap:wrap}
+header{border-bottom:1px solid #554938;padding:1em 0}h1{font:bold clamp(28px,3vw,48px)/1 display,Georgia;margin:0}a{color:#ebc792;text-underline-offset:.25em}
+h2{font-weight:normal;margin:1.3em 0 .4em;font-size:clamp(24px,2.1vw,36px)}p{max-width:72ch;color:#ccbfa9;margin:.5em 0 1.1em}
+main,#captures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2vw}article{border:1px solid #544733;background:#201e19}
+.plate{padding:3% 12%;background:radial-gradient(ellipse at 50% 28%,#403c32,#131414 85%);box-shadow:inset 0 0 2em #08070544}
+.options,footer{margin:1em}.options{display:grid;grid-template-columns:1fr 1fr}label,small{font:600 11px/1.3 system-ui,sans-serif;color:#c7aa83;text-transform:uppercase;letter-spacing:.15em}
+select,button{padding:.5em;background:#161612;color:#f4e3c5;border:1px solid #645843;cursor:pointer;font:16px Georgia;max-width:100%}select{display:block;width:100%;margin-top:.4em}button:hover,select:hover{border-color:#e0bb80}
+output{color:#edc381;font:600 18px system-ui}#captures{gap:1.5em 2vw}figure{margin:0}img{width:100%;display:block}figcaption{margin-top:.5em;color:#d9cebb}footer a{font-size:16px}
+@media(max-width:750px){main,#captures{grid-template-columns:1fr;gap:1em}.plate{padding:2% 16%}.options,footer{margin:.65em}body{font-size:16px}.options{gap:.4em}select{font-size:15px;padding:.36em}header{gap:.75em}h2{margin-top:.8em}}
+</style>
+<header><h1>CROWN <em>of</em> TEETH</h1><a href="../32/index.html">Earlier lettering</a></header>
+<h2>Compare two titles</h2>
+<p>Choose a jaw and lettering for each side. The letter identifies the jaw, the number identifies the cut. Open either combination on the game’s title screen.</p>
+<main></main>
+<h2>In the game</h2>
+<p>Chrome captures at the same camera angle. The first four use the original jaw. The last three use Split bone lettering.</p>
+<div id="captures"></div>
+<script type="module">
+import {jaws,faces,combinations,carvedTitle} from '../../carved.js'
+const game=code=>'../../index.html?test=shore&ecology=15&title='+code
+const options=(list,id)=>list.map((name,i)=>'<option value="'+i+'">'+id[i]+' · '+name+'</option>').join('')
+const defaults=location.hash.slice(1).split('-')
+const pair=[0,1].map(side=>{
+ const panel=document.createElement('article')
+ const init=combinations.find(c=>c.code===defaults[side])||combinations[side?9:1]
+ panel.innerHTML='<div class="plate"></div><div class="options"><label>Jaw<select>'+options(jaws,'ABCDE')+'</select></label><label>Lettering<select>'+options(faces,'1234')+'</select></label></div><footer><output></output><a>Try in game ↗</a></footer>'
+ const [jaw,face]=panel.querySelectorAll('select')
+ jaw.value=init.j;face.value=init.f
+ const preview=()=>{
+  const mix=combinations[4*Number(jaw.value)+Number(face.value)]
+  panel.querySelector('.plate').innerHTML=carvedTitle(mix)
+  panel.querySelector('output').value=mix.code
+  panel.querySelector('a').href=game(mix.code)
+  return mix.code
+ }
+ panel.onchange=()=>history.replaceState(null,'','#'+pair.map(fn=>fn()).join('-'))
+ document.querySelector('main').append(panel)
+ preview()
+ return preview
+})
+for(const i of [0,1,2,3,5,9,13]){
+ const c=combinations[i],fig=document.createElement('figure')
+ fig.innerHTML='<a href="'+i+'.webp"><img alt="'+c.jaw+' with '+c.face+' lettering" width="960" height="540" style="height:auto" src="'+i+'.webp"></a><figcaption><span>'+c.code+' · '+c.jaw+' / '+c.face+'</span><a href="'+game(c.code)+'">Play ↗</a></figcaption>'
+ document.querySelector('#captures').append(fig)
+}
+</script></html>

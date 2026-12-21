@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crown of Teeth · Wildlife</title>
+<style>
+*{box-sizing:border-box}html{background:#101615;color:#e9e9df;font:16px/1.48 system-ui,sans-serif;--gold:#e5b87d;--line:#36423d}
+body{margin:auto;max-width:1600px;padding:0 4vw}a{color:inherit;text-underline-offset:4px}nav,header,footer,.row,.switch{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:21px 0;border-bottom:1px solid var(--line);justify-content:space-between}
+header>a{display:flex;align-items:center;gap:12px;font:26px Georgia;text-decoration:none}
+svg{width:37px;color:var(--gold)}
+nav{gap:6px}nav a,button,select,.play,.action{font:600 14px/1.3 system-ui;text-decoration:none;border:1px solid var(--line);color:#e2e8de;background:#19221f;padding:11px 15px;border-radius:4px;cursor:pointer}
+nav a{border-color:transparent;background:none;color:#b9c9bf}
+[aria-current],button[aria-pressed=true],button:hover,nav a:hover,.action:hover{background:#304138;color:white}
+.play{background:var(--gold);color:#151c19;padding:13px 22px}.play:hover{background:#fad5a5}
+.row{justify-content:space-between}.mast{margin:28px 0 20px}
+h1,h2,h3{font:normal clamp(35px,4vw,70px)/1.14 Georgia,serif;letter-spacing:-.04em;margin:4px 0 9px}
+h2{font-size:clamp(25px,2.4vw,36px)}h3{font-size:23px;margin-top:12px}
+p,small,footer,summary,label{color:#bac6be}p{margin:6px 0 16px;max-width:78ch}small{font-size:13px}
+.eyebrow,figcaption{font-size:11px;text-transform:uppercase;letter-spacing:.15em;font-weight:650;color:var(--gold)}
+figure{margin:0;position:relative}img,video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#202825;border-radius:3px}
+figcaption{position:absolute;top:10px;left:10px;background:#0b100fd9;padding:5px 10px;color:white;border-radius:2px;pointer-events:none}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:5px}.solo{max-width:1060px;margin:auto}
+.switch{gap:6px}.switch button{padding:9px 13px}.bar{margin:15px 0}.meta{margin:14px 0 38px;align-items:start}
+video{aspect-ratio:32/9;object-fit:contain}video+figcaption+figcaption{left:calc(50% + 10px)}
+section{border-top:1px solid var(--line);margin:26px 0;padding-top:22px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 16px}.grid a{display:block;text-decoration:none}
+.grid a:hover h3{color:var(--gold)}.grid .row{gap:5px}.grid select{max-width:115px;padding:7px}
+footer{padding:24px 0 45px;border-top:1px solid var(--line);gap:22px;font-size:14px}footer span{margin-right:auto}
+summary{cursor:pointer}details{margin:20px 0;color:#b9c7bc}details p{font-size:14px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}header{gap:12px}nav a{padding:8px}.switch button{padding:8px 10px}}
+@media(max-width:690px){.pair,.grid{grid-template-columns:1fr}nav{gap:2px}nav a,.switch button{font-size:13px}.mast{margin-top:18px}figcaption{font-size:10px;top:5px;left:5px;padding:3px 6px}video+figcaption+figcaption{left:calc(50% + 5px)}h1{font-size:clamp(30px,8vw,48px)}.meta{margin-bottom:20px}.grid article{border-bottom:1px solid var(--line);padding-bottom:18px}}
+.fight{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(18px,3vw,48px);align-items:center}
+.fight video{aspect-ratio:16/9}
+.fight aside{padding:10px 0}
+#drills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 46px;align-items:start}
+#recovery{margin:38px 0;border-block:1px solid var(--line);padding:10px 0;scroll-margin:15px}#recovery .grid{gap:9px;margin:20px 0}#recovery a{cursor:zoom-in}
+#drills article{border-top:1px solid var(--line);padding:16px 0}
+#drills h3{margin:0}
+#drills p{margin:10px 0 2px}
+@media(max-width:820px){.fight,#drills{grid-template-columns:1fr}}
+#neck{margin:40px 0;padding-top:30px;border-top:1px solid var(--line);grid-template-columns:1fr 1fr}
+#neck video{aspect-ratio:8/9;object-fit:contain;max-height:80vh}
+@media(max-width:820px){#neck{grid-template-columns:1fr}#neck video{max-height:52vh}#neck aside{display:flex;flex-direction:column}#neck .switch{order:-1;margin-bottom:16px}}
+</style></head>
+<body><header><a href="#pt-motion"><img src="./crown.svg" width="56" alt="">Crown of Teeth</a>
+<nav><a href="#combat">Combat</a><a href="#pt">Pteranodon</a><a href="#pa">Parasaurolophus</a><a href="#giants">Sauropods</a><a href="#all">All 30 dinosaurs</a><a href="#kit">Bow &amp; harvest</a></nav></header>
+<main></main>
+<footer><span>Private playtest &nbsp; / &nbsp; 19</span><a href="index.html?test=shore&amp;ecology=15">Play survival</a><a href="review.html">Other trials</a><a href="field.html">ARK research</a><a href="animals/Crown of Teeth.blend" download>Land models</a><a href="animals/longiceps.blend" download>Flight model</a></footer>
+<script type="module" src="motion.js"></script></body></html>

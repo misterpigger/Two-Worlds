@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 112">
+<defs>
+<path id="fang" d="M5 10Q11 55 33 86L48 79 31 56 34 56Z M39 34L53 76 68 73 66 64Z" fill="#eed8ac"/>
+<path id="cut" d="M15 34L33 73 38 75Z M47 51L55 70 58 69Z" fill="#97704a"/>
+</defs>
+<path fill="#c46132" d="M80 0L96 32 80 67 65 32Z M80 89L90 99 80 111 70 99Z"/>
+<path fill="#f3e5c4" d="M80 7L78 36 83 33 80 56 92 32Z"/>
+<use href="#fang"/><use href="#cut"/><g transform="translate(160) scale(-1 1)"><use href="#fang"/><use href="#cut"/></g>
+<path fill="#edce9a" d="M26 96L47 82 80 76 111 81 135 96 111 90 104 91 80 85 51 91Z"/>
+</svg>

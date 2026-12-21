@@ -1,0 +1,9 @@
+.carved{display:block;position:relative;width:100%;aspect-ratio:3/2;filter:drop-shadow(0 3px 4px #080501ab)}
+.carved b{display:block;position:absolute;inset:0 6% 34%;background:no-repeat center bottom/contain;filter:sepia(.14)}
+.carved b.original{inset:0;background:url(./ash.webp) right bottom/200% 200% no-repeat;clip-path:inset(0 0 34% 0);filter:sepia(.10)}
+.carved.j2 b:first-child,.carved.j4 b:first-child{bottom:36%}
+.carved b:last-child{inset:66% 3% 3%;background-position:center top;background-size:100% 100%;filter:saturate(.34) brightness(1.15) contrast(1.04)}
+.carved.f0 b:last-child{inset:66% 2% 5%}
+.carved.f1 b:last-child{inset:67% 7% 0}
+.carved.f2 b:last-child{inset:67% 3% 1%}
+.carved.f3 b:last-child{inset:66% 4% 4%}

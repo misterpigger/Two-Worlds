@@ -1,0 +1,85 @@
+.shore-touch #game canvas,.shore-touch #tools,#touchDeck,#touchDeck *{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.shore-touch #shore{--left:max(12px,env(safe-area-inset-left));--right:max(12px,env(safe-area-inset-right));--top:max(9px,env(safe-area-inset-top));--bottom:max(9px,env(safe-area-inset-bottom))}
+#touchDeck{position:absolute;inset:0;pointer-events:none;--cell:clamp(47px,12vh,61px)}
+#touchDeck [hidden]{display:none!important}
+#touchNav,#touchActions,#touchMore{position:absolute;right:var(--right);display:flex;gap:6px;align-items:center;justify-content:flex-end}
+#touchNav{top:var(--top)}
+#touchMore{z-index:3;top:calc(var(--top) + 52px);flex-direction:column;background:#10201beb;border:1px solid #dcb77169;padding:5px}
+#touchActions{bottom:var(--bottom);width:calc(3 * var(--cell) + 15px);flex-wrap:wrap-reverse;flex-direction:row-reverse}
+#shore #touchDeck button{position:relative;padding:0;min-width:45px;height:42px;font:16px camp;border:1px solid #f1e3be80;letter-spacing:.015em;background:#0b211eb0;text-shadow:0 1px 3px #000;box-shadow:0 1px 5px #0e161b40;pointer-events:auto}
+#shore #touchMore button{width:102px}
+#shore #touchActions button{width:var(--cell);height:var(--cell);border-radius:50%;font-size:clamp(14px,3.8vh,18px)}
+#shore #touchDeck #touchStrike{order:-2;border:2px solid #f1d29a;background:#492919bf}
+#shore #touchActions button[data-bind="KeyE"]{order:-1}
+#shore #touchDeck button:enabled:hover{background:#10201baa}
+#shore #touchDeck button.held,#shore #touchDeck #touchStrike.held{background:#f5d399;color:#111a14;text-shadow:none}
+#stick{position:fixed;left:calc(var(--left) + 66px);top:calc(100% - var(--bottom) - 74px);width:clamp(90px,24vh,122px);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,#101b134a 47%,#101b130e 49%);border:1px solid #ffebc888;border-radius:50%;display:grid;place-items:center}
+#stick i{display:block;width:40%;aspect-ratio:1;border:1px solid #ffedc5bd;background:#f7ecd05c;border-radius:50%}
+#stick span{position:absolute;top:102%;font:15px camp;letter-spacing:.09em;text-transform:uppercase}
+#stick.moving{background:#14221973}
+.shore-touch #tools{right:50%;transform:translateX(50%);bottom:var(--bottom);gap:3px;max-width:none;white-space:nowrap}
+.shore-touch #tools>span,.shore-touch #tools .gearSlot b{display:none}
+.shore-touch #tools .gearSlot{pointer-events:auto;width:clamp(40px,6.5vw,56px);background:#10201cbc}
+.shore-touch #tools .gearSlot.equipped{background:#743f20de;border-color:var(--gold)}
+.shore-touch #skydate,.shore-touch #mission,.shore-touch #meters{left:var(--left);top:var(--top);max-width:calc(100% - var(--right) - var(--left) - 160px);font-size:14px;letter-spacing:.015em}
+.shore-touch #mission{top:calc(var(--top) + 19px);font:16px/1.04 camp}
+.shore-touch #meters{bottom:auto;top:calc(var(--top) + 43px)}
+.shore-touch #act{bottom:calc(var(--bottom) + 63px);white-space:normal;width:min(42vw,540px);padding:4px 8px;line-height:1.04}
+.shore-touch #updates{top:21%;padding:5px 15px;white-space:normal;width:min(75vw,590px);font-size:17px}
+.shore-touch #book{align-items:start;padding:var(--top) var(--right) var(--bottom) var(--left);overscroll-behavior:contain}
+.shore-touch #book article{width:min(100%,1080px)}
+.shore-touch #book kbd{display:none}
+.shore-touch #book .pocket:not([data-piece]){touch-action:pan-y}
+.shore-touch #book .packHead{position:sticky;top:calc(-1 * var(--top));z-index:7;background:#291d16}
+.shore-touch #book button{min-height:34px}
+.shore-touch #book #patterns{grid-auto-rows:minmax(34px,auto)}
+@media(max-width:720px){
+ .shore-touch #meters{top:calc(var(--top) + 58px);gap:5px}
+ .shore-touch #meters div{gap:2px}
+ .shore-touch #meters svg{width:12px}
+ .shore-touch #skydate{font-size:12px}
+ .shore-touch #mission{font-size:14px}
+ .shore-touch #tools{bottom:calc(var(--bottom) + 2px)}
+ .shore-touch #act{bottom:calc(var(--bottom) + 58px);width:36vw}
+ #touchDeck{--cell:45px}
+}
+@media(max-width:650px){
+ .shore-touch #book .tray{display:flex;flex-direction:column-reverse;gap:15px}
+ .shore-touch #book #carried{border:0;padding:0}
+ .shore-touch #book #bench{padding:0}
+ .shore-touch #book .packHead span,.shore-touch #book .packHead .crest{display:none}
+ .shore-touch #book .packHead strong{margin-right:auto;font-size:23px}
+ .shore-touch #book #plans{justify-content:space-between;gap:0}
+ .shore-touch #book button,.shore-touch #book #plans button,.shore-touch #book .heading,.shore-touch #book .heading span,.shore-touch #book #patterns button,.shore-touch #book #tie,.shore-touch #book .loadout span,.shore-touch #book #reserve>div{font-size:14px;letter-spacing:0}
+ .shore-touch #book #patterns{grid-auto-rows:40px}
+ .shore-touch #book #patterns button{grid-template-columns:25px 1fr auto;white-space:normal;line-height:1.05;text-align:left;overflow-wrap:anywhere}
+ .shore-touch #book #patterns .artifact,.shore-touch #book #reserve .artifact{width:23px}
+ .shore-touch #book #patterns b,.shore-touch #book #goods b,.shore-touch #book .socket:not(.set) b,.shore-touch #book .socket.set b:before,.shore-touch #book .socket span,.shore-touch #book #goods small{font-size:12px}
+ .shore-touch #book .socket{width:20cqw;min-height:64px}
+ .shore-touch #book .socket .artifact{max-width:30px}
+ .shore-touch #book #goods .artifact{width:42px}
+ .shore-touch #book .pocket{height:60px}
+ .shore-touch #book #goods .empty{display:none}
+ .shore-touch #book #mat{grid-template-columns:22% 78%}
+ .shore-touch #book #mat h3,.shore-touch #book .trailBook h3{font-size:21px}
+ .shore-touch #book .purpose,.shore-touch #book .trailBook{font-size:14px}
+ .shore-touch #book .trailBook,.shore-touch #book #reserve{max-height:none}
+ .shore-touch #condition div{font-size:14px;grid-template-columns:14px 1fr auto}
+}
+@media(orientation:portrait){
+ #touchDeck{--cell:clamp(47px,13vw,60px)}
+ #touchActions{bottom:calc(var(--bottom) + 65px)}
+ #stick{left:calc(var(--left) + 62px);top:calc(100% - var(--bottom) - 134px)}
+ .shore-touch #act{bottom:calc(var(--bottom) + 254px);width:90vw}
+ .shore-touch #updates{top:24%}
+ .shore-touch #tools .gearSlot{width:clamp(42px,12vw,56px)}
+}
+.shore-touch #shore [data-mobile]{font-size:0;letter-spacing:0}
+.shore-touch #shore [data-mobile]::before{content:attr(data-mobile);font:16px/1.1 camp}
+.shore-touch #shore #skydate::before{font-size:13px}
+.shore-touch #shore #updates::before{font:18px/1.1 mark}
+@media(max-width:720px){.shore-touch #shore [data-mobile]::before{font-size:14px}}
+.shore-touch #book #swapbar{flex-wrap:wrap}
+.shore-touch #book #swapbar button{font-size:max(1.55cqw,14px)}
+.shore-touch #book #swapbar .artifact{width:max(3.3cqw,24px)}
+@media(max-height:370px){.shore-touch #beltDial{transform:translate(-50%,-55%) scale(.78)}}
