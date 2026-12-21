@@ -5,7 +5,7 @@ from urllib.parse import unquote, urlsplit
 
 from playwright.sync_api import sync_playwright
 
-DIST = Path(os.environ.get("SHORE_DIST", Path(__file__).resolve().parents[1] / "dist")).resolve()
+DIST = Path(os.environ.get("SHORE_DIST", Path(__file__).resolve().parents[1] / "dist/play")).resolve()
 
 # Pause the frame loop. Advance the normal simulation for deterministic gestures.
 CONTROLS = """
@@ -108,7 +108,7 @@ def test_flight(browser, touch):
             page.drag_and_drop(f"[data-item={item}]", target)
     assert page.evaluate("""() => {
         const {S}=testFlight
-        const save=JSON.parse(localStorage.getItem('playtest-8-'+location.search))
+        const save=JSON.parse(localStorage.getItem('field-four-'+location.search))
         return save.rig && S.rig && !S.saddle && !S.bridle && S.bag.hide===0 && S.bag.frond===0
     }""")
     click("#return")

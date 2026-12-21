@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crown of Teeth · Field studies</title><link rel="icon" href="play/crown.svg"><link rel="stylesheet" href="study.css"></head>
+<body>
+<header><img src="play/crown.svg" alt="" width="47"><strong>Crown of Teeth</strong><span>Field studies &nbsp; / &nbsp; III</span>
+<div class="grow"></div><a href="./">Island IV</a><a href="encounter.html" class="encounter">Fight replay ↗</a><a id="notesLink" href="fieldbook.html">Roster &amp; sources</a><button id="export" title="Save picks and notes as a JSON file">Export picks <span>↓</span></button><a class="solid" href="play/" target="_blank" rel="noopener">Play study →</a></header>
+<div id="shell">
+<aside><label><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15 L22 22"/></svg><input id="find" type="search" placeholder="Find a subject" aria-label="Find a subject"></label><nav></nav></aside>
+<main>
+<div class="row heading"><div><div class="over" id="section"></div><h1></h1></div><div class="grow"></div><div id="step"><button id="prev" title="Previous view (←)" aria-label="Previous view">‹</button><small id="count"></small><button id="next" title="Next view (→)" aria-label="Next view">›</button></div></div>
+<select id="mobile" aria-label="Subject"></select>
+<div class="row tools"><div id="tabs"></div><div class="grow"></div><div id="modes"><button hidden id="swap"></button><button aria-pressed="true" id="pair">Side by side</button><button aria-pressed="false" id="wipe">Overlay</button></div></div>
+<div class="panels" aria-label="Matching comparison views">
+<div class="pic"><img draggable="false" alt=""></div><div class="pic"><img draggable="false" alt=""></div>
+<span class="tag" id="base">V30</span><span class="tag" id="rev">Study</span><i></i>
+<input type="range" min="0" max="100" step="0.1" value="50" aria-label="Reveal original version">
+</div>
+<div class="row below"><div id="links"></div><div class="grow"></div><label class="mag">Zoom <input id="zoom" type="range" min="1" max="3" step=".05" value="1"></label><button id="reset" title="Reset zoom and position">1×</button></div>
+<p id="info"></p>
+<div id="score" class="row"><div><div class="over" id="saved">Your pick</div><div id="picks"><button>V30</button><button>Study</button><button>Neither</button></div></div>
+<label id="notes"><span class="over">Field notes</span><input id="note" placeholder="What should change?" maxlength="2000"></label></div>
+<footer>These changes are isolated from the main game. Study II is the last preview. Study III tests new movement and contact. Earlier comparisons keep their original labels. Picks stay in this browser until you export them.</footer>
+</main></div>
+<script src="study.js"></script></body></html>

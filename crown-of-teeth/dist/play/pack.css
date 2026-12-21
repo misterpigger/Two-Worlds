@@ -1,0 +1,252 @@
+/* Two joined hides. The dark skin holds supplies and patterns, the tan one holds
+   the working piece. Keep all geometry relative to the width of the roll. */
+#shore #book.fieldRoll{
+ --p:#fff1d2;--flax:#ebc27f;--line:#eacc9c4a;--ink:#28160c;--ochre:#773113;--ready:#b7d9a1;
+ background:radial-gradient(closest-side,#0b0b0a1a,#100e0abc 140%);backdrop-filter:blur(4px);
+ padding:1.6vh 0;align-items:safe center;container-type:normal;scrollbar-width:thin;
+}
+#shore .fieldRoll article{
+ background:none;border:0;box-shadow:none;padding:0;width:min(97vw,158dvh,1540px);
+ isolation:isolate;container-type:inline-size;filter:drop-shadow(0 1.5vw 1.3vw #000b);text-shadow:0 .14em .17em #160b04;--sheet-opacity:.54
+}
+#shore .fieldRoll .braid:first-child{
+ position:absolute;inset:0;height:auto;pointer-events:none;z-index:-1;
+ background:linear-gradient(90deg,transparent 1%,#120c08a8 7%,#160f08ac 60%,transparent 68%),url(pack-hide.webp) center/100% 100% no-repeat;
+ clip-path:polygon(.6% 3%,2.5% .6%,10% 1.2%,16% .75%,23% 1.5%,37% 1%,43% .6%,63% 1%,70% .6%,83% 1.1%,97% .6%,99.45% 3.2%,99.6% 19%,99.35% 33%,99.65% 60%,99.25% 80%,99.4% 97%,97% 99.3%,88% 98.8%,69% 99.35%,61% 99%,34% 99.4%,21% 98.8%,3% 99.35%,.45% 97%,.4% 62%,.15% 47%,.55% 40%,.3% 17%);
+}
+#shore .fieldRoll .atStore .braid:first-child{background:linear-gradient(90deg,#120e0877,#140d088f),url(pack-hide.webp) left/160% 100%}
+#shore .fieldRoll .braid:last-child{display:none}
+#shore .fieldRoll button{background:none;box-shadow:none;outline-offset:1px;border-radius:0;font:1.28cqw/1 camp;letter-spacing:.055em;text-transform:uppercase;padding:.42em .4em;border:0;cursor:pointer;color:inherit;min-height:0}
+#shore .fieldRoll button:enabled:hover{color:#fffce3;background:#eab35d1c}
+#shore .fieldRoll button:disabled{opacity:.52;cursor:default}
+#shore .fieldRoll button:focus-visible{outline:2px solid currentColor}
+#shore .fieldRoll .packHead{height:8.6cqw;margin:0 36.3% 0 5.45%;padding:1.25cqw 0 0;gap:1cqw;border-bottom:1px solid var(--line);white-space:nowrap;position:relative}
+#shore .fieldRoll .packHead .crest{width:3.3cqw;height:3.2cqw;filter:drop-shadow(.08cqw .15cqw .12cqw #110700);margin-right:-.45cqw}
+#shore .fieldRoll .packHead strong{font:3.18cqw/.95 mark;text-transform:none;letter-spacing:-.05em}
+#shore .fieldRoll .packHead span{font:1.02cqw/1.14 camp;letter-spacing:.11em;margin-left:.24cqw}
+#shore .fieldRoll #toSkills{color:var(--flax);border:0;background:none}
+#shore .fieldRoll kbd{font:inherit;font-size:.92em;display:inline-block;padding:.11em .28em;letter-spacing:0;border-color:currentColor;opacity:.8}
+#shore .fieldRoll .tray{display:grid;grid-template-columns:32.7% 67.3%;padding:0 0 3.1cqw;align-items:stretch}
+#shore .fieldRoll #carried{border:0;padding:1.7cqw 1.2cqw 0 5.45cqw;position:relative;min-width:0}
+#shore .fieldRoll #carried:after{content:'';position:absolute;right:-.15cqw;top:2cqw;bottom:1.3cqw;width:2px;background:linear-gradient(transparent,#c69c5b40 10% 90%,transparent)}
+#shore .fieldRoll #bench{padding:1.6cqw 4cqw 0 1.7cqw;position:relative;min-height:47cqw;min-width:0}
+#shore .fieldRoll .atBench #bench{padding-right:36.3cqw}
+#shore .fieldRoll .heading,#shore .fieldRoll #plans button{font:1.33cqw/1.18 camp;color:var(--flax);text-transform:uppercase;letter-spacing:.12em}
+#shore .fieldRoll .heading{margin-bottom:.48cqw;min-height:1.9cqw}
+#shore .fieldRoll .heading span,#shore .fieldRoll .heading button{font:1.17cqw camp;color:#e3d3b3;letter-spacing:.07em;padding:.1em .33em;border:0}
+#shore .fieldRoll .burden{width:100%;height:.18cqw;background:linear-gradient(to right,#cfab72 var(--load),#ffebc123 var(--load));margin-bottom:.72cqw}
+#shore .fieldRoll #goods{grid-template-columns:repeat(4,1fr);grid-auto-rows:6.42cqw;min-height:20.33cqw;max-height:20.4cqw;gap:.45cqw;margin:0 0 1.3cqw;scrollbar-width:thin;align-content:start}
+#shore .fieldRoll #goods .pocket{
+ position:relative;min-width:0;height:6.42cqw;border-radius:.16cqw;border:1px solid #dcb88632;padding:0;
+ background:linear-gradient(151deg,#0e0708ab,#150b0391);
+ box-shadow:inset 0 .11cqw .5cqw #0009,0 .07cqw .05cqw #f7c69322;
+ grid-template-rows:1fr 1.52cqw;gap:0;align-items:center
+}
+#shore .fieldRoll #goods .pocket.needed{border-color:#e1b273cd;background:linear-gradient(#1105058f,#87542555)}
+#shore .fieldRoll #goods .pocket[tabindex]:hover{border-color:#ffdea6;background-color:#ecc87738}
+#shore .fieldRoll #goods .pocket.held{background:none;box-shadow:none;border:0;cursor:grabbing}
+#shore .fieldRoll #goods .held>.artifact{opacity:.16}
+#shore .fieldRoll #goods .artifact{width:4.23cqw;max-height:4.23cqw;margin-top:.38cqw;pointer-events:none}
+#shore .fieldRoll #goods b{font:1.43cqw/1 camp;right:.28cqw;top:.16cqw;text-shadow:.1em .07em .12em #000,-.05em 0 .2em #180900;color:#fff4db}
+#shore .fieldRoll #goods small{font:1.07cqw/1 camp;color:#ecd9b7;max-width:100%;overflow:hidden;text-overflow:ellipsis;letter-spacing:.015em}
+#shore .fieldRoll #goods .emptyPack{grid-column:1/-1;align-self:center;grid-row:1/4;display:grid;justify-items:center;gap:1cqw;font:1.4cqw/1.4 Georgia;letter-spacing:0;color:#eadabb;padding:.5cqw}
+#shore .fieldRoll #goods .emptyPack:before{content:'';width:5.2cqw;height:5.2cqw;background:url(equipment.webp) 66.667% 100%/400% 400%;filter:drop-shadow(.08cqw .15cqw .35cqw #000a)}
+#shore .fieldRoll #condition{gap:.9cqw 1.8cqw;margin:.75cqw 0 1.36cqw}
+#shore .fieldRoll #condition div{font:1.24cqw/1.05 camp;color:#e2d9c2;grid-template-columns:1.15cqw 1fr auto;gap:.35cqw .55cqw}
+#shore .fieldRoll #condition div b{font:inherit}
+#shore .fieldRoll #condition i{height:.3cqw}
+#shore .fieldRoll #swapbar{margin:.5cqw 0;gap:.36cqw}
+#shore .fieldRoll #swapbar button{font:1.12cqw camp;min-height:3.83cqw;padding:0 .3cqw;gap:.05cqw;color:#e2d6c3;background:#0a04026b;border:1px solid #b78f5a46;text-align:center;letter-spacing:.03em}
+#shore .fieldRoll #swapbar button.on{border-color:#d6a165a3;background:#ab75392c;color:var(--flax)}
+#shore .fieldRoll #swapbar .artifact{width:2.9cqw;max-height:2.9cqw}
+#shore .fieldRoll .loadout{border:none;margin:.55cqw 0 0;padding:0}
+#shore .fieldRoll .loadout span{font:1.09cqw camp;text-transform:none;letter-spacing:.03em;color:#e0cba5}
+#shore .fieldRoll #plans{gap:0;justify-content:space-between;align-items:stretch;margin-bottom:.3cqw;border:none}
+#shore .fieldRoll #plans button{color:#d5c6ab;letter-spacing:.045em;font-size:1.19cqw;position:relative;padding:.28cqw .26cqw .71cqw;margin:0}
+#shore .fieldRoll #plans button.on{color:#ffdc95;box-shadow:none}
+#shore .fieldRoll #plans button.on:after{content:'';position:absolute;left:0;bottom:.11cqw;width:100%;height:.26cqw;background:#ec9d48;clip-path:polygon(0 70%,13% 17%,59% 0,100% 30%,86% 50%,93% 78%,35% 75%,8% 100%)}
+#shore .fieldRoll #plans [data-section="Ready"]{color:var(--ready)}
+#shore .fieldRoll #patterns{grid-template-columns:1fr;grid-auto-rows:4.04cqw;min-height:0;max-height:41cqw;gap:.04cqw;overflow-y:auto;scrollbar-color:#b9965f99 transparent}
+#shore .fieldRoll #patterns button{grid-template-columns:4.1cqw 1fr auto;gap:.5cqw;background:none;box-shadow:none;border:0;border-bottom:1px solid #e8ca9e19;font:1.5cqw/1.08 camp;letter-spacing:.01em;color:#eedfc5;text-transform:none;padding:.25cqw .6cqw .25cqw .02cqw;isolation:isolate;text-align:left;white-space:normal}
+#shore .fieldRoll #patterns button.selected{color:white}
+#shore .fieldRoll #patterns button:before{position:absolute;content:'';inset:0;height:100%;z-index:-1}
+#shore .fieldRoll #patterns button:hover:before{background:#ffdf901c}
+#shore .fieldRoll #patterns button.selected:before{background:linear-gradient(90deg,#aa4525e6,#9d3e1ee0 57%,#a551245a);clip-path:polygon(0 13%,14% 5%,8% 1%,39% 4%,58% 1%,87% 5%,80% 10%,99% 7%,96% 16%,100% 25%,98% 43%,99% 69%,92% 78%,98% 84%,79% 87%,89% 93%,31% 96%,3% 94%,0 86%,1% 79%,0 63%,1% 49%)}
+#shore .fieldRoll #patterns button b{font:1.04cqw/1 camp;letter-spacing:.065em;text-transform:uppercase;color:#b29c7b}
+#shore .fieldRoll #patterns button.available b{color:#c3de9e}
+#shore .fieldRoll #patterns button.made b{color:#eec384}
+#shore .fieldRoll #patterns button.selected b{color:#ffdfa8}
+#shore .fieldRoll #patterns .artifact{width:3.5cqw;max-height:3.5cqw;justify-self:center}
+#shore .fieldRoll #patterns .tracked span:after{content:' ◆';font:.79em camp;color:#fac269}
+#shore #book .a2,#tools .a2{background-image:url(pack-tools.webp)}
+#shore .fieldRoll #mat{position:absolute;inset:-5.2cqw 4.5cqw 0 38.5cqw;align-content:start;display:grid;grid-template-columns:1fr;margin:0;padding:0;border:0;min-width:0;color:var(--ink);text-shadow:0 .07em .11em #f8cd7d78;text-align:center}
+#shore .fieldRoll .patternTag{display:flex;align-items:center;justify-content:space-between;font:1.3cqw camp;letter-spacing:.13em;text-transform:uppercase;color:#542a12;min-height:2.8cqw}
+#shore .fieldRoll .patternTag #trackPlan{font:1.1cqw camp;letter-spacing:.085em;box-shadow:none;padding:.28cqw .71cqw;border:1px solid #51281380;background:transparent;color:inherit}
+#shore .fieldRoll .patternTag #trackPlan:hover,#shore .fieldRoll .patternTag #trackPlan[aria-pressed=true]{background:#683218;color:#fce9c3}
+#shore .fieldRoll .focusArt{height:20.2cqw;position:relative;display:grid;place-items:center;isolation:isolate;margin:.8cqw 0}
+#shore .fieldRoll .focusArt:before{content:'';position:absolute;inset:7% 17%;z-index:-1;border:.13cqw dashed #682b183d;border-radius:50% 49% 51% 47%;transform:rotate(-13deg);box-shadow:0 0 0 .55cqw #7e3b1a10}
+#shore .fieldRoll .focusArt .artifact{width:19.1cqw;max-height:19.1cqw;filter:drop-shadow(.4cqw .77cqw .47cqw #512a148f)}
+#shore .fieldRoll #mat h3{margin:0 0 .56cqw;font:3.14cqw/1 mark;letter-spacing:-.038em}
+#shore .fieldRoll #mat .purpose{font:1.26cqw/1.26 Georgia,serif;color:#3e210f;letter-spacing:0;min-height:3.35cqw}
+#shore .fieldRoll #mat .sockets{gap:.47cqw;margin:1.1cqw 0 0;justify-content:center;padding-top:1.05cqw;border-top:1px solid #6034147d}
+#shore .fieldRoll .socket{position:relative;grid-template-rows:1fr auto auto;gap:.12cqw;width:7.7cqw;min-height:9.02cqw;padding:.42cqw .14cqw;background:#4d251214;border-radius:0;border:1px solid #48230a4f;box-shadow:none}
+#shore .fieldRoll .socket.usable:hover,#shore .fieldRoll .socket.usable:focus-visible{outline:2px solid #713412;background:#f7d99b42}
+#shore .fieldRoll .socket .artifact{width:4.65cqw;max-width:none;max-height:4.65cqw;filter:drop-shadow(.13em .16em .1em #481e1091)}
+#shore .fieldRoll .socket b,#shore .fieldRoll .socket.set b:before{font:1.32cqw camp;color:#7a1e0f}
+#shore .fieldRoll .socket.set b{font-size:0}
+#shore .fieldRoll .socket.enough b,#shore .fieldRoll .socket.set b:before{color:#273510}
+#shore .fieldRoll .socket span{font:1.11cqw camp}
+#shore .fieldRoll .socket.set,#shore .fieldRoll .socket.ready{background:#34450d42;border:1px solid #3c4226}
+#shore .fieldRoll #tie{font:1.35cqw/1.18 camp;text-transform:none;letter-spacing:.015em;color:#442006;margin:1cqw 0 0}
+#shore .fieldRoll #tie button{font:1.22cqw/1.2 camp;color:#ffefbe;background:#783114;padding:.57em .79em;white-space:normal}
+#shore .fieldRoll #tie button:hover{background:#542311}
+#shore #book.fieldRoll .packHead{background:transparent;position:relative;top:0}
+#shore .fieldRoll .packHead:has(#saddlebag):has(#stash){gap:.31cqw}
+#shore .fieldRoll .packHead:has(#saddlebag):has(#stash) kbd{display:none}
+#shore .fieldRoll .packHead:has(#saddlebag):has(#stash) strong{font-size:2.55cqw}
+#shore .fieldRoll #mat h3{overflow-wrap:anywhere}
+#shore .fieldRoll #mat .make:has(.socket:nth-child(4)) .socket{width:5.7cqw}
+#shore .fieldRoll #patterns button{position:relative}
+#shore .fieldRoll #swapbar{flex-wrap:wrap}
+@media (max-height:545px), (max-width:980px){
+ #shore #book.fieldRoll article{width:min(99vw,1060px)}
+ #shore #book.fieldRoll{align-items:safe center;padding-block:max(5px,env(safe-area-inset-top)) max(5px,env(safe-area-inset-bottom))}
+ #shore .fieldRoll #patterns{grid-auto-rows:max(36px,4.04cqw);max-height:41cqw}
+ #shore #book.fieldRoll #patterns button{font-size:max(13px,1.65cqw)}
+ #shore #book.fieldRoll #patterns b,#shore .fieldRoll .patternTag #trackPlan,#shore .fieldRoll #swapbar button,#shore #book.fieldRoll #goods small{font-size:max(10px,1.2cqw)}
+ #shore .fieldRoll #plans button,#shore .fieldRoll .packHead button,#shore .fieldRoll #condition div,#shore .fieldRoll #mat .purpose,#shore .fieldRoll #tie,#shore .fieldRoll .patternTag,#shore .fieldRoll .socket span{font-size:max(11px,1.3cqw);letter-spacing:.01em}
+ #shore .fieldRoll #mat{bottom:auto}
+ #shore .fieldRoll #bench{min-height:51cqw}
+}
+@media (max-width:690px), (max-aspect-ratio:1/1){
+ #shore #book.fieldRoll{align-items:start;padding-inline:max(4px,env(safe-area-inset-left)) max(4px,env(safe-area-inset-right))}
+ #shore #book.fieldRoll article{width:min(100%,660px)}
+ #shore #book.fieldRoll .braid:first-child{background:linear-gradient(90deg,#120e0877,#140d088f),url(pack-hide.webp) 1% top/172% 100% no-repeat}
+ #shore #book.fieldRoll .packHead{margin:0 6%;padding:6cqw 0 1.8cqw;gap:1cqw;height:auto;flex-wrap:wrap}
+ #shore #book.fieldRoll .packHead .crest,#shore #book.fieldRoll .packHead span,#shore #book.fieldRoll kbd,#shore #book.fieldRoll #carried:after{display:none}
+ #shore #book.fieldRoll .packHead strong{margin-right:auto;font-size:6.4cqw}
+ #shore #book.fieldRoll button,#shore #book.fieldRoll .heading,#shore #book.fieldRoll .heading span,#shore #book.fieldRoll .loadout span,#shore #book.fieldRoll #plans button,#shore #book.fieldRoll .packHead button,#shore #book.fieldRoll .patternTag #trackPlan,#shore #book.fieldRoll #tie button{font-size:max(14px,3cqw);letter-spacing:.02em;min-height:32px}
+ #shore #book.fieldRoll .packHead button{padding-inline:1.04cqw;font-size:3.26cqw}
+ #shore #book.fieldRoll .packHead #return{order:1}
+ #shore #book.fieldRoll .packHead:has(#saddlebag) strong,#shore #book.fieldRoll .packHead:has(#stash) strong{flex-basis:65%}
+ #shore #book.fieldRoll .packHead:has(#saddlebag) #return,#shore #book.fieldRoll .packHead:has(#stash) #return{order:0}
+ #shore #book.fieldRoll .packHead:has(#saddlebag) button:not(#return),#shore #book.fieldRoll .packHead:has(#stash) button:not(#return){order:2;margin-right:auto}
+ #shore #book.fieldRoll .tray{display:flex;flex-direction:column-reverse;gap:0;padding:0 0 7cqw}
+ #shore #book.fieldRoll #carried,#shore #book.fieldRoll #bench{padding:1cqw 6cqw 2cqw;min-height:0}
+ #shore #book.fieldRoll #bench{padding-top:.6cqw}
+ #shore #book.fieldRoll #plans{gap:0;margin:0 0 1.2cqw}
+ #shore #book.fieldRoll #plans button{padding:2cqw .15cqw 2.8cqw}
+ #shore #book.fieldRoll #plans button.on:after{height:1cqw}
+ #shore #book.fieldRoll #patterns{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max(42px,8cqw);max-height:max(169px,32cqw);gap:0 2cqw}
+ #shore #book.fieldRoll #patterns button{grid-template-columns:6cqw 1fr auto;gap:1cqw;font-size:max(14px,2.9cqw)}
+ #shore #book.fieldRoll #patterns button b{font-size:max(10px,2.4cqw)}
+ #shore #book.fieldRoll #patterns .artifact{width:6cqw;max-height:6cqw}
+ #shore #book.fieldRoll #mat{position:relative;isolation:isolate;inset:auto;display:block;margin:2.5cqw -3cqw 0;padding:3.2cqw 5cqw 5cqw}
+ #shore #book.fieldRoll #mat:before{content:'';position:absolute;inset:0;background:url(pack-hide.webp) 99% 50%/300% 144%;z-index:-1;clip-path:polygon(0 10%,1% 2%,11% 1%,22% 2%,48% 1%,65% 2%,67% 1%,93% 2%,99% 1%,98% 22%,99% 43%,98% 59%,99% 72%,98% 98%,92% 97%,81% 99%,75% 98%,71% 99%,40% 98%,35% 99%,16% 98%,15% 99%,2% 98%,1% 94%,2% 71%,1% 55%,2% 39%,1% 20%)}
+ #shore #book.fieldRoll .patternTag{font-size:max(14px,3.2cqw);min-height:32px;padding:0 2cqw}
+ #shore #book.fieldRoll .patternTag #trackPlan{padding-inline:2cqw}
+ #shore #book.fieldRoll .focusArt{position:absolute;width:27cqw;height:27cqw;left:6cqw;top:calc(3cqw + 32px);margin:0}
+ #shore #book.fieldRoll .focusArt .artifact{width:26cqw;max-height:26cqw}
+ #shore #book.fieldRoll #mat h3,#shore #book.fieldRoll #mat .purpose{margin-left:30cqw}
+ #shore #book.fieldRoll #mat h3{font-size:6cqw;padding-top:3cqw;margin-bottom:1.4cqw}
+ #shore #book.fieldRoll #mat .purpose{font-size:max(14px,3.1cqw);min-height:16.5cqw}
+ #shore #book.fieldRoll #mat .sockets{gap:1.3cqw;padding-top:2cqw;margin-top:1.5cqw}
+ #shore #book.fieldRoll #mat .socket{width:25cqw;min-height:18cqw;gap:.22cqw;padding:1cqw .3cqw}
+ #shore #book.fieldRoll #mat .make:has(.socket:nth-child(4)) .socket{width:19cqw}
+ #shore #book.fieldRoll .socket .artifact{width:10cqw;max-width:10cqw;max-height:10cqw}
+ #shore #book.fieldRoll .socket span,#shore #book.fieldRoll .socket:not(.set) b,#shore #book.fieldRoll .socket.set b:before{font-size:max(13px,2.8cqw)}
+ #shore #book.fieldRoll #tie{font-size:max(15px,3.3cqw);margin-top:2cqw}
+ #shore #book.fieldRoll .heading,#shore #book.fieldRoll .heading span,#shore #book.fieldRoll .loadout span{display:flex;align-items:center;font-size:max(15px,3.4cqw)}
+ #shore #book.fieldRoll .burden{height:2px;margin-bottom:2cqw}
+ #shore #book.fieldRoll #goods{grid-template-columns:repeat(4,1fr);grid-auto-rows:19cqw;gap:1cqw;min-height:19cqw;max-height:59cqw;margin:0 0 2cqw}
+ #shore #book.fieldRoll #goods .pocket{height:19cqw;grid-template-rows:1fr 4cqw}
+ #shore #book.fieldRoll #goods .artifact{width:13cqw;max-height:13cqw}
+ #shore #book.fieldRoll #goods b{font-size:4cqw;right:1cqw;top:1cqw}
+ #shore #book.fieldRoll #goods small{font-size:max(12px,3.1cqw)}
+ #shore #book.fieldRoll #goods .emptyPack{grid-row:auto;grid-template-columns:14cqw 1fr;font-size:max(14px,3cqw);padding:0;text-align:left}
+ #shore #book.fieldRoll #goods .emptyPack:before{width:12cqw;height:12cqw}
+ #shore #book.fieldRoll #condition{gap:3cqw;margin:1.5cqw 0 3cqw}
+ #shore #book.fieldRoll #condition div{font-size:max(14px,3.4cqw);grid-template-columns:3.5cqw 1fr auto;gap:1cqw}
+ #shore #book.fieldRoll #condition i{height:3px}
+ #shore #book.fieldRoll #swapbar button{font-size:max(14px,3cqw);min-height:42px;padding:1cqw}
+ #shore #book.fieldRoll #swapbar .artifact,#shore #book.fieldRoll #reserve .artifact{width:9cqw;height:9cqw;max-height:9cqw}
+ #shore #book.fieldRoll .trailBook,#shore #book.fieldRoll .goodsList>div,#shore #book.fieldRoll #reserve>div{font-size:max(14px,3.3cqw)}
+ #shore #book.fieldRoll .trailBook,#shore #book.fieldRoll #reserve,#shore #book.fieldRoll .goodsList.storage{max-height:55vh}
+ #shore #book.fieldRoll .trailBook h3{font-size:22px}
+ #shore #book.fieldRoll .orders{flex-wrap:wrap}
+}
+
+/* Each stitched well holds a tool or a scale model of the actual structure.
+   The three wide stamps at the top of Build open the camp plans. */
+#shore #book.fieldRoll #plans button{padding-inline:.07cqw;letter-spacing:.015em;font-size:1.24cqw}
+#shore #book.fieldRoll #plans [data-section=Ready]{margin-left:0}
+#shore #book.fieldRoll #patterns{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:9.66cqw;gap:.45cqw;scroll-padding:.3cqw;max-height:40.6cqw;scrollbar-width:thin;padding:.2cqw}
+#shore #book.fieldRoll #patterns button:not([hidden]),#shore #book.fieldRoll #sites button{
+ display:flex;flex-direction:column;justify-content:end;align-items:center;gap:.14cqw;position:relative;text-align:center;padding:.3cqw .15cqw .48cqw;
+ background:radial-gradient(ellipse at 42% 37%,#ecd5a319,transparent 71%),linear-gradient(164deg,#5f391e18,#11090363);
+ box-shadow:inset 0 .11cqw .25cqw #11070199,0 .05cqw 0 #f1c47922;
+ border:1px solid #d59d5a39;font:1.15cqw/1 camp;letter-spacing:.005em;color:#e5d7c1;
+}
+#shore #book.fieldRoll #patterns button:before{display:none}
+#shore #book.fieldRoll #patterns button:is(:hover,:focus-visible),#shore #book.fieldRoll #sites button:is(:hover,:focus-visible){
+ background-color:#c5872e25;border-color:#c59d62
+}
+#shore #book.fieldRoll #patterns button .artifact{width:6.25cqw;height:6.25cqw;max-height:none;object-fit:contain;filter:drop-shadow(.15cqw .35cqw .3cqw #0b0402)}
+#shore #book.fieldRoll #patterns button span{min-height:1.25em;display:flex;align-items:center;justify-content:center}
+#shore #book.fieldRoll #patterns button b{
+ position:absolute;top:.27cqw;right:.24cqw;font:1cqw/1 camp;text-transform:uppercase;
+ color:#daa773;letter-spacing:.03em;text-shadow:0 .06em .1em #130701,0 .13em .32em #170702;
+ padding:.13cqw .24cqw;background:#281809bd
+}
+#shore #book.fieldRoll #patterns button.available b{color:#cff4ac}
+#shore #book.fieldRoll #patterns button.available{border-color:#bdd18a62}
+#shore #book.fieldRoll #patterns button.made b{color:#efc077}
+#shore #book.fieldRoll #patterns button.inPlan{border-color:#ffbf65ac}
+#shore #book.fieldRoll #patterns button.selected,#shore #book.fieldRoll #sites button.viewing{
+ border-color:#ffd180f5;background:radial-gradient(ellipse at 47% 25%,#ae5623b8,#411807c9),linear-gradient(165deg,#542313,transparent);
+ box-shadow:inset 0 0 .4cqw #260903,0 0 0 .12cqw #dc813758;
+ color:#ffedc8
+}
+#shore #book.fieldRoll #patterns button.selected:after{
+ content:'';position:absolute;left:calc(50% - .28cqw);bottom:-.29cqw;width:.56cqw;height:.56cqw;background:#ffda8a;transform:rotate(45deg);box-shadow:0 0 .4cqw #4c1206
+}
+#shore #book.fieldRoll #sites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45cqw;margin:.15cqw .2cqw .42cqw;padding-bottom:.58cqw;border-bottom:1px solid var(--line)}
+#shore #book.fieldRoll #sites button{flex-direction:row;justify-content:center;color:#ffdaa2;background-color:#7757384a;padding:.15cqw .25cqw;gap:.24cqw;font-size:1.11cqw;text-transform:none;height:4.7cqw}
+#shore #book.fieldRoll #sites button[aria-pressed=true]{border-color:#efbb7f}
+#shore #book.fieldRoll #sites img{width:4cqw;height:4cqw;max-width:45%;object-fit:contain;filter:drop-shadow(.15cqw .3cqw .15cqw #110600)}
+#shore #book.fieldRoll #sites ~ #patterns{grid-auto-rows:8.06cqw;max-height:34.5cqw}
+#shore #book.fieldRoll #sites ~ #patterns button .artifact{width:5.7cqw;height:5.7cqw}
+#shore #book.fieldRoll .focusArt{height:18.85cqw}
+#shore #book.fieldRoll .focusArt:before{border:none;inset:5% -5%;box-shadow:none;background:radial-gradient(ellipse,#fed28587 15%,#f9d59e24 58%,transparent 73%)}
+#shore #book.fieldRoll .focusArt:after{content:'';position:absolute;inset:88% 8% 0;z-index:-1;background:radial-gradient(ellipse,#571b025a,transparent 66%)}
+#shore #book.fieldRoll .focusArt .artifact{width:18.35cqw;height:18.35cqw;max-height:100%;object-fit:contain;filter:drop-shadow(.35cqw .42cqw .26cqw #32140881)}
+#shore #book.fieldRoll .focusArt:has(img) img{transform:scale(1.05)}
+#shore #book.fieldRoll #mat h3{font-size:2.86cqw}
+#shore #book.fieldRoll #mat .purpose{line-height:1.23}
+#shore #book.fieldRoll .socket{background:linear-gradient(#4216011c,#d7a76410);box-shadow:inset .12cqw .16cqw .3cqw #5f26091c}
+#shore #book.fieldRoll .socket.set,#shore #book.fieldRoll .socket.ready{background:#465c2e45}
+#shore #book.fieldRoll #tie button{font-size:1.38cqw;clip-path:polygon(0 6%,20% 1%,62% 4%,84% 0,100% 5%,98% 20%,100% 46%,98% 97%,71% 94%,48% 100%,27% 96%,0 99%,1% 75%)}
+#tools .gearSlot img{object-fit:contain;width:90%;height:90%}
+@media (max-width:690px), (max-aspect-ratio:1/1){
+ #shore #book.fieldRoll #plans button{font-size:max(12px,3.35cqw);letter-spacing:0;padding-inline:.1cqw}
+ #shore #book.fieldRoll #patterns,#shore #book.fieldRoll #sites ~ #patterns{grid-auto-rows:max(73px,18.6cqw);gap:1cqw;max-height:max(153px,39cqw);padding:.5cqw}
+ #shore #book.fieldRoll #patterns button:not([hidden]){font-size:max(12px,3cqw);padding-bottom:1.1cqw}
+ #shore #book.fieldRoll #patterns button b{font-size:max(10px,2.4cqw);top:.6cqw;right:.5cqw}
+ #shore #book.fieldRoll #patterns button .artifact,#shore #book.fieldRoll #sites ~ #patterns button .artifact{width:13.6cqw;height:13.6cqw}
+ #shore #book.fieldRoll #sites{gap:1cqw;margin-bottom:1.1cqw;padding-bottom:1.2cqw}
+ #shore #book.fieldRoll #sites button{height:max(40px,11cqw);font-size:max(12px,3cqw);gap:1cqw}
+ #shore #book.fieldRoll #sites img{width:10cqw;height:10cqw}
+ #shore #book.fieldRoll #tie button{font-size:max(14px,3.3cqw)}
+ #shore #book.fieldRoll .focusArt{height:27cqw}
+ #shore #book.fieldRoll .focusArt .artifact{width:26cqw;height:26cqw}
+ #shore #book.fieldRoll #mat h3{font-size:6.3cqw}
+}
+
+/* A route sketch on the back of the Travel patterns. */
+#shore .fieldRoll #divideNote{margin:1.8cqw .22cqw 0;border-top:1px solid var(--line);padding:10.1cqw 1cqw 0;background:url(./tool-icons/divide.svg) center .8cqw / 92% auto no-repeat;color:#ecddc4}
+#shore .fieldRoll #divideNote h3{margin:0;color:var(--flax);font:2.55cqw/1 mark;letter-spacing:-.02em}
+#shore .fieldRoll #divideNote p{margin:.65cqw 0;font:1.28cqw/1.35 Georgia,serif}
+#shore .fieldRoll #divideNote small{display:block;color:#dbb67b;font:1.22cqw camp;letter-spacing:.025em}
+@media (max-width:690px), (max-aspect-ratio:1/1){
+ #shore #book.fieldRoll #divideNote{display:none}
+}

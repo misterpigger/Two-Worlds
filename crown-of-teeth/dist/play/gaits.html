@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crown of Teeth • Motion study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fffbeb;background:#121514;font:15px system-ui}header,footer,.group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}header,footer{padding:15px 2vw;justify-content:space-between;gap:12px}strong{font:bold 17px Georgia;letter-spacing:2px}small{color:#d8b27f;font:12px monospace;letter-spacing:1.6px}a{color:#e2c697;text-underline-offset:4px}button{background:#242824;border:1px solid #474942;color:inherit;padding:10px 15px;cursor:pointer;font:inherit;border-radius:4px}button:hover,button[aria-pressed=true]{background:#e5c494;color:#171712;border-color:#e5c494}main{position:relative;height:calc(100dvh - 186px);min-height:320px;background:#1f2729;overflow:hidden}canvas{width:100%;height:100%;touch-action:none;cursor:grab}aside,#state{position:absolute;top:15px;left:2%;padding:7px 12px;background:#111713dd;pointer-events:none;letter-spacing:1.4px;font:13px monospace}#b{left:52%}#state{top:48%;max-width:95%;letter-spacing:0}#state:empty{display:none}#divider{position:absolute;top:0;left:50%;height:100%;border-left:2px solid #101311;pointer-events:none}p{margin:0 2vw 12px;color:#c0c3b9;font-size:14px}input{width:100%;margin:0;accent-color:#e5c494}footer{padding-top:6px}
+@media(max-aspect-ratio:1/1){#b{left:2%;top:52%}#divider{top:50%;left:0;height:0;width:100%;border-top:2px solid #101311}main{height:60dvh}button{padding:7px;font-size:13px}header,footer{padding:8px}strong{font-size:14px}small{font-size:10px}}
+#cam button{padding-inline:9px}</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+<header><div><strong>CROWN OF TEETH</strong>　<small>MOTION</small></div><div class="group" id="view"><button>V30</button><button aria-pressed="true">Compare</button><button>Study</button></div><a id="back" href="../">Back to stills</a></header>
+<main><canvas></canvas><aside id="a">V30</aside><aside id="b">STUDY</aside><div id="divider"></div><div id="state">Loading both animals…</div></main>
+<input type="range" min="0" max="1000" value="0" aria-label="Action time">
+<footer><div class="group" id="action"><button aria-pressed="true">Walk</button><button>Turn</button><button>Bite</button></div><div class="group"><button id="pause">Pause</button><button id="rate">½ speed</button><button id="replay">Replay</button></div><div class="group" id="cam"><button>Side</button><button>Front</button><button>Jaw</button><button>Feet</button><button>Chest</button><button>Hip</button></div></footer>
+<p>Drag to orbit · Scroll to zoom · Space to pause · 1–3 to change action　 <a href="../">All comparisons</a></p>
+<script>
+function fail(e){document.querySelector('#state').textContent=String(e?.message||e)}
+onerror=m=>fail(m);onunhandledrejection=e=>fail(e.reason)
+</script>
+<script type="module">
+const params=new URLSearchParams(location.search)
+const isRex=(params.get('animal')||'25')==='25'
+const subject=Number(params.get('animal')||25)
+const capture=({29:'Utahraptor',25:'Basalt',20:'Spinosaurus',17:'Caudipteryx',2:'Deinonychus',27:'Therizinosaurus',8:'Gallimimus'})[subject]
+const prefix=isRex?'basalt':'animal'+subject
+const times=isRex?[0,60/18,156/18]:[0,33/12,93/12]
+const useFilm=params.has('film')
+const canDraw=!useFilm&&document.querySelector('canvas').getContext('webgl2',{antialias:true})
+if(canDraw){
+ if(capture){
+  const film=document.createElement('a')
+  film.href='?animal='+subject+'&film=1'
+  film.textContent='Watch recording'
+  document.querySelector('header').insertBefore(film,document.querySelector('#back'))
+ }
+ await import('./gaits.js')
+}else{
+ const back=document.querySelector('#back')
+ const n=Number(params.get('animal')??25)
+ const hash=location.hash==='#hip'?'hip':'d'+(Number.isInteger(n)&&n>=0&&n<=29?n:25)
+ back.href='../#'+hash
+ document.querySelector('#view').remove()
+ document.querySelector('footer').remove()
+ document.querySelector('input').remove()
+ const main=document.querySelector('main')
+ main.style.cssText='display:flex;justify-content:center;align-items:center;height:min(70vh,53vw);min-height:180px;background:#101312;margin-bottom:12px'
+ if(capture){
+  document.querySelector('small').textContent=capture.toUpperCase()+'  /  CHROME CAPTURE'
+  main.innerHTML='<video controls playsinline muted autoplay loop style="width:100%;height:100%;object-fit:contain" aria-label="Side by side Chrome recording"></video>'
+  const video=main.firstChild
+  // Buffer one short take locally so jump buttons also work on hosts
+  // which return the full file in response to every range request.
+  const source=prefix+(video.canPlayType('video/webm; codecs="vp9"')?'.webm':'.mp4')
+  try{
+   const response=await fetch(source)
+   if(!response.ok)throw Error('Missing capture')
+   const file=URL.createObjectURL(await response.blob())
+   video.src=file
+   window.addEventListener('pagehide',e=>{if(!e.persisted)URL.revokeObjectURL(file)},{once:true})
+  }catch{video.src=source}
+  video.onerror=()=>{if(video.src.startsWith('blob:'))video.src=prefix+'.mp4'}
+  const p=document.querySelector('p')
+  p.textContent=useFilm?'The same movement plays on both rigs.':'WebGL 2 is unavailable in this browser. You’re watching the recorded comparison.'
+  const line=document.createElement('footer')
+  line.innerHTML='<div class="group"><button>Hip · Walk</button><button>Full body · Turn</button><button>Jaw · Bite</button></div><div class="group"><button>½ speed</button><button>1× speed</button></div><a href="../#hip">All comparisons</a>'
+  line.querySelector('a').href='../#'+(isRex?'hip':'d'+subject)
+  if(!isRex)line.querySelector('button').textContent='Full body · Walk'
+  if([2,8,17,27,29].includes(subject)){
+   line.querySelectorAll('button')[2].textContent='Shoulder · '+({8:'Flare',17:'Display',27:'Rake'}[subject]||'Bite')
+   const fight=document.createElement('a')
+   fight.textContent='Fight replay'
+   fight.href='../encounter.html'+(subject===8?'#escape':'')
+   line.append(fight)
+  }
+  document.body.append(line)
+  const buttons=line.querySelectorAll('button')
+  for(const [i,b] of buttons.entries())b.onclick=()=>{
+   if(i<3){video.currentTime=times[i];video.play().catch(()=>{})}
+   else video.playbackRate=i===3?.5:1
+  }
+  video.ontimeupdate=()=>{const t=video.currentTime;buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i<3?i===(t<times[1]?0:t<times[2]?1:2):video.playbackRate===(i===3?.5:1)))}
+ }else{
+  main.innerHTML='<img width="50%" style="max-height:100%;object-fit:contain" alt="V30 profile"><img width="50%" style="max-height:100%;object-fit:contain" alt="Study profile"><aside>V30</aside><aside style="left:52%">STUDY</aside>'
+  main.querySelectorAll('img').forEach((img,i)=>{const repeat=[9,11,16,26].includes(subject);img.src='../'+(repeat?(i?'third/':'second/'):(i?'new/':'old/'))+hash+'.jpg';if(repeat)img.alt=(i?'Study III':'Study II')+' profile'})
+  document.querySelector('p').innerHTML='Interactive motion needs WebGL 2. <a href="?animal=25&film=1">Watch the Basalt recording</a>'
+ }
+}
+</script></html>

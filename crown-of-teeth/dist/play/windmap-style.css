@@ -1,0 +1,86 @@
+#shore #chart{background:radial-gradient(ellipse,#09151180,#060d0de8);overscroll-behavior:contain}
+#shore #chart section{
+ --rim:#d2ae6c5e;--pale:#f7d293;
+ width:min(1460px,96vw,200vh);grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);
+ gap:clamp(12px,2vw,32px);padding:clamp(14px,2vw,32px);border:1px solid var(--rim);
+ background:linear-gradient(112deg,#16231ff5,#101915f9),url('./assets/tex/leather_d.jpg') center/460px;
+ box-shadow:0 12px 60px #000b,inset 0 0 52px #050a0866
+}
+#shore #chart.greatDivide section{width:min(1300px,96vw,151vh);grid-template-columns:minmax(0,1.55fr) minmax(310px,1fr)}
+#shore #sheets{display:grid;grid-template-columns:.94fr 1fr 1.24fr;border-bottom:1px solid var(--rim);margin-bottom:12px}
+#shore #sheets button{border:0;border-bottom:3px solid transparent;color:#cecabd;border-radius:0;font:clamp(15px,1.35vw,22px) camp;padding:9px 2px;background:none;line-height:1.12}
+#shore #sheets button small{color:#d4ab69;font:normal .8em Georgia;margin-right:.22em}
+#shore #sheets button[aria-pressed=true]{color:#fff2d6;border-bottom-color:#ebbb71;background:linear-gradient(0deg,#ebbb711a,transparent)}
+#shore #sheets button:hover{background:#ffdf9a14}
+#shore #chart canvas{width:100%;height:auto;display:block;cursor:crosshair;border:1px solid #c6ad7c;box-shadow:0 5px 15px #0005}
+#shore #chartKey{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:#d9ceaf;font:clamp(14px,1.2vw,19px) camp;line-height:1.1}
+#chartKey span b{color:#eb785d}
+#chartKey span:nth-child(3){color:#f4b77b}
+#chartKey span:nth-child(4){color:#f8d679}
+.greatDivide #chartKey span:nth-child(2){color:#ffa589}
+.greatDivide #chartKey span:nth-child(3){color:#a5d7e2}
+.greatDivide #chartKey span:nth-child(4){color:#ded9cc}
+#shore #chart p{font:clamp(15px,1.3vw,20px)/1.24 camp;margin:9px 0;color:#e3c18d}
+#shore #chart #chartLegend{min-height:2.5em;margin-bottom:0;color:#c0c6b8}
+#shore #chartHead{display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid var(--rim);padding-bottom:12px}
+#shore #chart h2{color:#fff0d0;font:normal clamp(27px,2.7vw,46px)/1.13 mark,Georgia;letter-spacing:-.02em}
+#shore #chart #leaveChart{flex-shrink:0;font:17px camp;background:none;padding:8px 11px;border-color:#938469}
+#shore #chart #leaveChart:hover{background:#e6c69020}
+#shore #chart kbd{font:14px camp;margin-left:6px;color:#e7bc70}
+.shore-touch #shore #chart kbd{display:none}
+#shore #runs{max-height:58vh;overscroll-behavior:contain;scrollbar-width:thin}
+#shore .greatDivide #runs{max-height:69vh}
+#shore #runs button{border:1px solid var(--rim);padding:12px 15px;color:#d3d5ca;background:#040d0a47;font:clamp(13px,1vw,15px)/1.45 system-ui;letter-spacing:0}
+#shore #runs button:hover{background-color:#ffecc40d}
+#shore #runs button strong{color:#ffe0a6;font:normal clamp(17px,1.4vw,23px)/1.12 Georgia}
+#shore #runs [aria-pressed=true]{border-color:#e4be78;background:#5a4528a6}
+#shore #runs [data-route][aria-pressed=true] strong:before{content:'◆  ';font-size:.77em}
+#shore #flightNotes .windTitle{display:flex;justify-content:space-between;margin:16px 0 0;font:17px camp;letter-spacing:.13em;text-transform:uppercase;color:#eac48a}
+#shore #flightNotes svg{display:block;width:100%;max-height:17vh;margin-bottom:10px}
+#shore #flightNotes [data-site]{display:flex;align-items:center;font:clamp(16px,1.25vw,21px) Georgia;gap:12px;padding:8px 2px;border:0;border-bottom:1px solid var(--rim);margin:0;color:#fff4d7}
+#shore #flightNotes [data-site] i{color:#e9ba78;text-align:center;width:1.5em;font-style:normal}
+#shore #flightNotes [data-site] span{font:18px camp;letter-spacing:.05em;margin-left:auto;color:#c9dcce}
+#shore #flightNotes p{margin:16px 0 0;color:#d5d3c7}
+@media(min-aspect-ratio:1/1) and (max-height:630px){
+ #shore #chart section,#shore #chart.greatDivide section{width:min(97vw,183vh);padding:10px;gap:15px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+ #shore #chart p{font-size:15px;margin-top:5px}
+ #shore #chart #chartLegend{min-height:1.2em}
+ #shore #chart h2{font-size:24px}
+ #shore #chart #leaveChart{padding:5px 8px}
+ #shore #chart #chartHead{padding-bottom:6px}
+ #shore #sheets{margin-bottom:6px}
+ #shore #chartKey{margin-top:5px;font-size:13px}
+ #shore #sheets button{font-size:14px;padding-block:6px}
+ #shore #runs button{padding:8px;font-size:12px}
+ #shore #runs button strong{font-size:16px}
+ #shore #runs{max-height:63vh}
+ #shore #chart.greatDivide canvas{width:min(100%,calc((100vh - 132px)*1.2));margin:auto}
+}
+@media(max-aspect-ratio:1/1),(max-width:530px){
+ #shore #chart section,#shore #chart.greatDivide section{width:min(96vw,72vh);grid-template-columns:minmax(0,1fr);padding:12px;gap:12px}
+ #shore #chart #chartLegend{min-height:1.25em}
+ #shore #chart #chartHead{padding-bottom:7px}
+ #shore #chart #chartHead h2{font-size:27px}
+ #shore #chart #chartKey{font-size:14px}
+ #shore #chart #runs,#shore #chart.greatDivide #runs{max-height:36vh}
+ #shore #sheets button{font-size:15px;min-height:41px}
+ #shore #sheets button small{margin:0}
+ #shore #flightNotes [data-site]{min-height:42px}
+}
+
+@media(max-aspect-ratio:1/1),(max-width:530px){
+ #shore #chart.greatDivide #runs{max-height:clamp(170px,calc(100vh - 82vw - 245px),43vh)}
+ #shore #chart.greatDivide #flightNotes svg{max-height:11vh}
+}
+@media(min-aspect-ratio:1/1) and (max-width:700px){
+ #shore #chart section,#shore #chart.greatDivide section{width:98vw;padding:8px;gap:12px}
+ #shore #sheets button small{display:none}
+ #shore #chart h2{font-size:21px}
+ #shore #chart h2+#leaveChart{font-size:14px}
+ #shore #chart #chartKey{font-size:12px}
+ #shore #chart p{font-size:14px}
+ #shore #chart section #runs{max-height:62vh}
+}
+#chart .stages{display:flex;gap:.45em;margin-top:.55em;font:16px camp;letter-spacing:.04em}
+#chart .stages span{border-top:2px solid #bcae8c66;flex:1;padding-top:.28em;color:#e3c28d}
+#chart .stages .signed{border-color:#9bbf87;color:#bcdfa3}

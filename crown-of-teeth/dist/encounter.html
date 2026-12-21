@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>At striking distance · Crown of Teeth</title>
+<link rel="icon" href="play/crown.svg">
+<style>
+@font-face{font-family:Barlow;src:url(play/barlowcondensed-BarlowCondensed-SemiBold.ttf)}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--dim:#b1b8ab;--tusk:#ebdbc4;--ochre:#efb978;--line:#3a4039}
+body{margin:0;background:#111412;color:var(--tusk);font:16px/1.48 system-ui,sans-serif}
+main,header{width:min(1360px,93vw);margin:auto}
+header,.flex,nav,#bar,.titles{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{height:68px;border-bottom:1px solid var(--line);font-size:18px}
+header img{width:37px}header strong{font:500 20px/1 Georgia;letter-spacing:1px;font-variant:small-caps}
+header a{margin-left:auto}
+a,button,small,.titles,output{font:17px/1.24 Barlow,system-ui;text-transform:uppercase;letter-spacing:1.55px}
+a,small,button[aria-pressed=true],b{color:var(--ochre)}
+a{text-decoration:none}a:hover{text-decoration:underline}
+button{color:var(--dim);background:transparent;padding:10px 12px;border:1px solid transparent;cursor:pointer;letter-spacing:1px;touch-action:manipulation}
+button:hover,button:focus-visible{color:white;background:#2c3029}
+button[aria-pressed=true]{border-bottom-color:currentColor}
+.flex{justify-content:space-between;margin:1.6em 0 .85em}
+h1{font:normal clamp(27px,3.2vw,49px)/1.07 Georgia;letter-spacing:-.02em;margin:.2em 0 0}
+#frame{position:relative;background:#404645;overflow:hidden;aspect-ratio:1280/398}
+video{width:100%;display:block}
+.titles{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);gap:0;background:#1f2421}
+.titles span{padding:11px 20px}.titles span+span{color:var(--ochre)}
+#frame:after{content:'';position:absolute;inset:0 auto 0 50%;background:#151812;width:2px;pointer-events:none}
+#frame[data-mode="1"]:after,#frame[data-mode="2"]:after{display:none}
+#frame:not([data-mode="0"]){aspect-ratio:640/398;margin:auto;max-width:min(100%,91vh)}
+#frame:not([data-mode="0"]) video{width:200%}
+#frame[data-mode="2"] video{transform:translateX(-50%)}
+#bar{gap:4px;padding-block:9px;border-bottom:1px solid var(--line)}
+#play{min-width:76px;color:var(--tusk)}
+output{letter-spacing:.3px;font-variant-numeric:tabular-nums;min-width:74px;text-align:center}
+input{accent-color:var(--ochre);min-width:140px;flex:1}
+#bar .sep{width:1px;background:var(--line);height:22px;margin:0 6px}
+#caption{display:grid;grid-template-columns:1.15fr 1fr;gap:5vw;margin:20px auto}
+p{margin:.45em 0 1.4em;font-size:15px;max-width:71ch;color:#d0d5ca}
+#msg{color:#eac18a}#frame video{cursor:pointer}
+@media(max-width:810px){header strong{font-size:16px}header img{width:27px}small,header a,.titles,button,a,output{font-size:14px}header{gap:8px;height:53px}.flex{gap:6px;margin:.9em 0}#bar .sep{display:none}#caption{display:block}.titles span{padding:8px}.titles{gap:0;font-size:12px}nav{gap:0}button{padding:9px 7px}input{min-width:37vw}#play{min-width:52px}output{min-width:63px}p{font-size:14px}}
+</style></head>
+<body><header><img src="play/crown.svg" alt=""><strong>Crown of Teeth</strong><a href="./#arm2">← Field studies</a></header>
+<main>
+<div class="flex"><div><small>Chrome replay &nbsp;/&nbsp; Wild encounters</small><h1>At striking distance</h1></div>
+<nav aria-label="Encounter" id="shots"><button data-shot="counter">01 &nbsp; Hold ground</button><button data-shot="escape">02 &nbsp; Break away</button><button data-shot="flank">03 &nbsp; Flank bite</button></nav></div>
+<div class="titles"><span>II &nbsp; / &nbsp; Previous study</span><span>III &nbsp; / &nbsp; Contact test</span></div>
+<div id="frame" data-mode="0"><video muted playsinline loop aria-label="Two simulations starting at the same distance" preload="auto"></video></div>
+<div id="bar"><button id="play">Play</button><input id="seek" type="range" min="0" max="1" value="0" step="any" aria-label="Replay time"><output>0.00 s</output>
+<button id="prev" title="Previous frame" aria-label="Previous frame">−1</button><button id="next" title="Next frame" aria-label="Next frame">+1</button>
+<span class="sep"></span><button id="slow">½ speed</button><button id="jump">Contact</button>
+<span class="sep"></span><button data-view="1">II</button><button data-view="0" aria-pressed="true">Both</button><button data-view="2">III</button>
+</div>
+<div id="msg" role="status"></div>
+<div id="caption"><div><small id="pair"></small><p id="action"></p><a id="open" href="play/gaits.html?animal=27">Inspect the arms →</a></div>
+<div><small>Reading the replay</small><p>Each pair starts at the same positions and headings. The animals choose their own actions. The game runs at 60 simulation steps per second. Chrome captured every fourth step against a plain backdrop so you can see the outline of each movement. Use −1 and +1 to step through the exchange.</p></div></div>
+</main>
+<script type="module">
+const $=q=>document.querySelector(q),v=$('video'),seek=$('#seek'),msg=$('#msg')
+let clip,url,ticket=0
+const clips={
+ flank:['Deinonychus & Parasaurolophus','The first frame showing a bite to the flank is at 0.27 seconds. The hunter plants and pulls back while the larger animal turns away. The previous hunter turns too early to connect.',4,2,'Bite'],
+ counter:['Deinonychus & Therizinosaurus','At 0.60 seconds you can see the claws catch the hunter on the right. The jaws go past without a hit. On the left the bite deals damage at 1.00 second, as soon as the hunter gets close enough.',9,27,'First hit'],
+ escape:['Deinonychus & Gallimimus','Watch the gap between the mouth and the runner as it accelerates. The new hunter commits to the first snap. The tail slips by as its jaws close. The runner takes no damage in either recording.',4,8,'Miss']
+}
+function time(){seek.value=v.currentTime||0;$('output').textContent=Number(seek.value).toFixed(2)+' s'}
+function jump(s){v.pause();v.currentTime=Math.max(0,Math.min(v.duration||0,s));time()}
+function toggle(){if(v.paused)v.play().catch(()=>{});else v.pause()}
+v.onplay=()=>$('#play').textContent='Pause'
+v.onpause=()=>$('#play').textContent='Play'
+v.onloadedmetadata=()=>{seek.max=v.duration;time()}
+v.onclick=$('#play').onclick=toggle
+seek.oninput=()=>jump(+seek.value)
+$('#prev').onclick=()=>jump((Math.round(v.currentTime*15)-1)/15)
+$('#next').onclick=()=>jump((Math.round(v.currentTime*15)+1)/15)
+$('#slow').onclick=e=>{v.playbackRate=v.playbackRate===1?.5:1;e.target.setAttribute('aria-pressed',v.playbackRate===.5)}
+$('#jump').onclick=()=>jump((clips[clip][2]+.01)/15)
+function view(mode){$('#frame').dataset.mode=mode;document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===mode))}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>view(b.dataset.view))
+document.querySelectorAll('[data-shot]').forEach(b=>b.onclick=()=>location.hash=b.dataset.shot)
+async function select(){
+ const i=++ticket
+ clip=['escape','flank'].includes(location.hash.slice(1))?location.hash.slice(1):'counter'
+ const [pair,story,,actor,label]=clips[clip]
+ $('#action').textContent=story;$('#pair').textContent=pair;$('#jump').textContent=label
+ $('#open').href='play/gaits.html?animal='+actor+'#shoulder'
+ document.querySelectorAll('[data-shot]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.shot===clip))
+ msg.textContent='Loading replay…';v.pause()
+ try{
+  const res=await fetch(clip+(v.canPlayType('video/webm; codecs="vp9"')?'.webm':'.mp4'))
+  if(!res.ok)throw Error()
+  const file=await res.blob()
+  if(i!==ticket)return
+  if(url)URL.revokeObjectURL(url)
+  url=URL.createObjectURL(file);v.src=url;v.playbackRate=$('#slow').getAttribute('aria-pressed')==='true'?.5:1;msg.textContent=''
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{})
+ }catch{msg.textContent='Replay unavailable. Open Field studies to inspect the two models.'}
+}
+onkeydown=e=>{if(e.target.matches('button,input'))return;if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#prev').click();if(e.code==='Space'){e.preventDefault();toggle()}}
+onhashchange=select
+function tick(){if(!v.paused)time();requestAnimationFrame(tick)}
+tick();select()
+</script></body></html>
